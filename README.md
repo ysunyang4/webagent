@@ -1,7 +1,7 @@
-# WebAgent 2.0
+<h1 align="center">WebAgent</h1>
 
 <p align="center">
-  <img src="assets/webagent-logo.png" alt="WebAgent 2.0" width="160" />
+  <img src="assets/webagent-logo.png" alt="WebAgent" width="160" />
 </p>
 
 <p align="center">
@@ -26,13 +26,13 @@
 
 ## 1. Overview
 
-**WebAgent 2.0** is the Chromium browser extension companion to **[Nexus](https://github.com/ysunyang4/Nexus)** (*The Local Execution Layer for AI*). It connects browser-based AI chats to your local Nexus runtime (`http://127.0.0.1:8787`), allowing web models to inspect authorized workspace files, run scripts and shell commands, edit code, and invoke local MCP tools without API keys or external code relays.
+**WebAgent** is the Chromium browser extension companion to **[Nexus](https://github.com/ysunyang4/Nexus)** (*The Local Execution Layer for AI*). It connects browser-based AI chats to your local Nexus runtime (`http://127.0.0.1:8787`), allowing web models to inspect authorized workspace files, run scripts and shell commands, edit code, and invoke local MCP tools without API keys or external code relays.
 
 ---
 
-## 2. Key Capabilities in WebAgent 2.0 (vs v1.3.4)
+## 2. Key Capabilities
 
-WebAgent 2.0 updates the extension architecture for cleaner UI controls and more reliable tool-call parsing:
+Version 2.0 updates the extension architecture for cleaner UI controls and more reliable tool-call parsing:
 
 - **Updated UI & Floating Control Drawer**:
   - Compact floating control pill and main action drawer designed to stay out of the way of chat inputs.
@@ -104,7 +104,7 @@ git clone https://github.com/ysunyang4/webagent.git
 ### Step 3: Configure & Run
 1. Start **[Nexus Control Center](https://github.com/ysunyang4/Nexus/releases/latest)** and authorize a test workspace (start with **`Read-Only`** permissions before enabling `Read & Write`).
 2. Navigate to any supported AI website (e.g. [DeepSeek](https://chat.deepseek.com/) or [ChatGPT](https://chatgpt.com/)).
-3. The **WebAgent 2.0 floating control pill** will appear automatically at the top of the chat page.
+3. The **WebAgent floating control pill** will appear automatically at the top of the chat page.
 4. Click the gear icon to open the **Settings Center**, confirm the Nexus endpoint is `http://127.0.0.1:8787` (internal Core Server uses `18080`), and set your default workspace directory following the [Official Blog Guide](https://blog.ycu.de5.net/).
 5. Click **Inject Protocol** to connect the web AI chat to your local Nexus workspace.
 
@@ -112,9 +112,9 @@ git clone https://github.com/ysunyang4/webagent.git
 
 ## 6. Privacy & Security Architecture
 
-- **Strict Local Loopback**: All bridge traffic targets `127.0.0.1:8787` (localhost). No workspace files or command outputs are sent to external servers by WebAgent itself.
+- **Strict Local Loopback**: All bridge traffic targets `127.0.0.1:8787` (localhost). WebAgent does not operate any server of its own. Tool outputs are placed into the web AI chat you use, so they are handled by that AI provider under its own policy.
 - **Recommended Least-Privilege Defaults**: Start with **`Read-Only` (default)** in Nexus Control Center when testing a new site or model, and enable `Read & Write` or manual review mode only for verified workspaces.
-- **Automatic Data Desensitization**: In-flight regex filters mask API keys, private tokens, passwords, and absolute user paths before sending tool outputs back into the web chat.
+- **Automatic Data Desensitization**: In-flight regex filters mask API keys, private tokens, passwords, and absolute user paths before sending tool outputs back into the web chat. Pattern-based masking is best-effort and does not guarantee that every secret is removed — review outputs before sending them.
 - **Execution Rate-Limiting & Quota**: Built-in delay buffers (0.5s – 10s) and configurable loop limits (1 – 50 steps) prevent unintended runaway loops.
 
 ---
@@ -187,7 +187,7 @@ If **WebAgent** has enhanced your daily AI workflow or boosted your productivity
 
 ## 8. License
 
-This project is licensed under the **GNU General Public License v3.0 (GPL-3.0)**. See the [LICENSE](LICENSE) file for details.
+This project is licensed under the **GNU General Public License v3.0 (GPL-3.0)**. See the [LICENSE](LICENSE) file for details. WebAgent and Nexus are independent projects: Nexus is licensed under AGPL-3.0, WebAgent under GPL-3.0.
 
 ---
 

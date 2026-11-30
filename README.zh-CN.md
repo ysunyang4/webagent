@@ -1,7 +1,7 @@
-# WebAgent 2.0
+<h1 align="center">WebAgent</h1>
 
 <p align="center">
-  <img src="assets/webagent-logo.png" alt="WebAgent 2.0" width="160" />
+  <img src="assets/webagent-logo.png" alt="WebAgent" width="160" />
 </p>
 
 <p align="center">
@@ -26,13 +26,13 @@
 
 ## 1. 项目概述
 
-**WebAgent 2.0** 是 **[Nexus](https://github.com/ysunyang4/Nexus)**（*The Local Execution Layer for AI*）的 Chromium 浏览器配套扩展。它将网页端 AI 对话界面连接到本地 Nexus 运行时（`http://127.0.0.1:8787`），让网页模型能够在受控工作区范围内读取文件、运行脚本与命令、编辑代码并调用本地 MCP 工具——无需额外购买 API Key，也不用将源码中转到第三方云端。
+**WebAgent** 是 **[Nexus](https://github.com/ysunyang4/Nexus)**（*The Local Execution Layer for AI*）的 Chromium 浏览器配套扩展。它将网页端 AI 对话界面连接到本地 Nexus 运行时（`http://127.0.0.1:8787`），让网页模型能够在受控工作区范围内读取文件、运行脚本与命令、编辑代码并调用本地 MCP 工具——无需额外购买 API Key，也不用将源码中转到第三方云端。
 
 ---
 
-## 2. WebAgent 2.0 核心特性 (相对 v1.3.4)
+## 2. WebAgent 核心特性
 
-WebAgent 2.0 重构了扩展面板与指令解析逻辑，重点提升交互可用性与解析稳定性：
+2.0 版本重构了扩展面板与指令解析逻辑，重点提升交互可用性与解析稳定性：
 
 - **全新界面与悬浮控制抽屉**：
   - 紧凑的网页悬浮药丸按钮与主控制抽屉，减少对聊天输入框的遮挡。
@@ -104,7 +104,7 @@ git clone https://github.com/ysunyang4/webagent.git
 ### 第三步：配置与开始使用
 1. 启动 **[Nexus Control Center](https://github.com/ysunyang4/Nexus/releases/latest)** 并授权一个测试工作区（建议先使用 **`Read-Only` 只读权限**测试，确认范围后再开启 `Read & Write`）。
 2. 访问任意支持的网页 AI 站点（例如 [DeepSeek](https://chat.deepseek.com/) 或 [ChatGPT](https://chatgpt.com/)）。
-3. **WebAgent 2.0 网页悬浮药丸面板** 将自动展示在聊天页面顶部。
+3. **WebAgent 网页悬浮药丸面板** 将自动展示在聊天页面顶部。
 4. 点击齿轮图标打开 **设置中心**，确认端点地址为 `http://127.0.0.1:8787`（`18080` 为内部核心服务端口），并按照 [官方博客教程](https://blog.ycu.de5.net/) 指定您的默认工作区目录。
 5. 点击 **注入协议**，即可将网页 AI 会话连接到本地 Nexus 工作区。
 
@@ -112,9 +112,9 @@ git clone https://github.com/ysunyang4/webagent.git
 
 ## 6. 隐私与安全架构
 
-- **严格本地环回保护**：WebAgent 与本地服务的通信严格锁定在 `127.0.0.1:8787`（本地主机），扩展本身不会将工作区文件或命令输出上传至外部服务器。
+- **严格本地环回保护**：WebAgent 与本地服务的通信严格锁定在 `127.0.0.1:8787`（本地主机），WebAgent 本身不运营任何服务器。工具输出会被放入你正在使用的网页 AI 对话中，由该 AI 服务商按其自身政策处理。
 - **最小权限默认建议**：测试新站点或新模型时，建议先在 Nexus 控制中心使用 **`Read-Only`（默认）** 权限，或开启人工审核模式，确认无误后再开启 `Read & Write`。
-- **敏感数据自动脱敏**：内置正则脱敏过滤引擎，在工具输出返回给网页前，自动抹除 API 密钥、私有 Token、密码及绝对用户系统路径。
+- **敏感数据自动脱敏**：内置正则脱敏过滤引擎，在工具输出返回给网页前，自动抹除 API 密钥、私有 Token、密码及绝对用户系统路径。基于正则的脱敏为尽力而为，不保证覆盖所有敏感信息，发送前请自行复核输出内容。
 - **执行步数与速率配额**：内置延迟缓冲（0.5 秒 – 10 秒）与单次循环上限（1 – 50 步），防止意外的失控循环。
 
 ---
@@ -187,7 +187,7 @@ git clone https://github.com/ysunyang4/webagent.git
 
 ## 8. 开源许可证
 
-本项目基于 **GNU 通用公共许可证 v3.0 (GPL-3.0)** 开源。有关详细信息，请参阅 [LICENSE](LICENSE) 文件。
+本项目基于 **GNU 通用公共许可证 v3.0 (GPL-3.0)** 开源。有关详细信息，请参阅 [LICENSE](LICENSE) 文件。WebAgent 与 Nexus 是两个独立项目：Nexus 基于 AGPL-3.0 开源，WebAgent 基于 GPL-3.0 开源。
 
 ---
 
