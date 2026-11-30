@@ -1,8 +1,8 @@
-<h1 align="center">WebAgent</h1>
-
 <p align="center">
   <img src="assets/webagent-logo.png" alt="WebAgent" width="160" />
 </p>
+
+<h1 align="center">WebAgent</h1>
 
 <p align="center">
   <b>Browser Extension Bridge for Nexus</b><br>
