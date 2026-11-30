@@ -82,11 +82,6 @@ WebAgent injects native, site-adaptive tool execution hooks into the following w
 | **Kimi (Moonshot)** | `kimi.ai` / `kimi.moonshot.cn` | Session auto-handover, long prompt resilience |
 | **Qwen (Tongyi)** | `chat.qwen.ai` / `tongyi.aliyun.com` | Native theme, multi-turn loop feedback |
 | **Doubao (ByteDance)**| `doubao.com` | Real-time status detection, message input binding |
-| **Duck.ai** | `duck.ai` | Minimalist privacy-first chat support |
-| **Z.ai (Zhipu)** | `zchat.z.ai` / `chat.z.ai` | Global portal adaptation, code block parsing |
-| **Perplexity** | `perplexity.ai` | Search-augmented tool orchestration |
-| **Microsoft Copilot** | `copilot.microsoft.com` | Enterprise & personal web assistant bridge |
-| **Dangbei AI** | `ai.dangbei.com` | Native UI theme adaptation and tool injection |
 | **Dola** | `dola.com` | Page snapshot capture and continuous tool execution |
 
 ---

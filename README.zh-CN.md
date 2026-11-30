@@ -82,11 +82,6 @@ WebAgent 为下列主流网页端大模型助手提供深度适配的执行钩�
 | **Kimi (月之暗面)** | `kimi.ai` / `kimi.moonshot.cn` | 会话超长自动跨会话交接、长提示词高容错支持 |
 | **通义千问 (Qwen)** | `chat.qwen.ai` / `tongyi.aliyun.com` | 页面自适应暗黑/浅色主题、多轮循环结果回填 |
 | **豆包 (字节跳动)**| `doubao.com` | 实时生成状态监听、原生输入框焦点与回车绑定 |
-| **Duck.ai** | `duck.ai` | 极简无痕隐私对话模式深度兼容 |
-| **智谱清言 (Z.ai)** | `zchat.z.ai` / `chat.z.ai` | 全局门户自适应、结构化代码块精准解析 |
-| **Perplexity** | `perplexity.ai` | 联网检索增强型工具编排与执行 |
-| **微软 Copilot** | `copilot.microsoft.com` | 企业版与个人版网页端本地控制桥接 |
-| **当贝 AI** | `ai.dangbei.com` | 原生主题深度契合与指令注入 |
 | **Dola** | `dola.com` | 网页快照抓取与持续工具调度 |
 
 ---
