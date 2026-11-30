@@ -1,80 +1,81 @@
-# 更新日志
+# Changelog
 
-## 2.0.0 — 2026-11-21 (重大版本里程碑)
-- **全新 3D 拟物品牌与视觉升级**：
-  - 引入全新 3D 拟态 WebAgent 官方专属 Hero 标识与高清应用图标（16x16 / 48x48 / 128x128）。
-  - 主操作抽屉极致精简化，移除非必要社媒堆叠，保持核心功能一目了然。
-- **设置中心全板块独立折叠化（Accordion Layout）**：
-  - 新增 **官方博客教程与入门指南** 下拉卡片，内置作者圆形头像与专属教程直达链接（[https://blog.ycu.de5.net/](https://blog.ycu.de5.net/)）。
-  - 板块 1「语言与本地路径」、板块 2「执行与频控策略」、板块 3「扩展工具与高级选项」全面支持独立展开/折叠，配备平滑动画。
-- **Nexus 专属 MCP 与 Nexus 技能中心双独立折叠面板**：
-  - 主界面彻底分离专属 MCP 与技能库（Skills），配备独立路径绑定、一键垃圾桶清空、垂直独立滚动列表与单项行内删除。
-- **Chrome 扩展零报错与弹性自愈引擎**：
-  - 彻底清洗 DeepSeek、ChatGPT 等平台代码块前缀杂质（如 `nexusCopyDownload`）。
-  - 四级容错引擎自动自愈 Windows 单反斜杠路径与 PowerShell 嵌套哈希表语法，Chrome 扩展管理面板始终保持 100% 绿色就绪。
-- **100% 纯净四国语言国际化（零泄漏）**：
-  - 完整覆盖 English、简体中文、日本語、Deutsch 四种语言。切换语言时所有界面文本、占位符、Toast 提示及 Prompt 协议全量动态更新，零中文残留。
-- **官方社群与交流矩阵全面接入**：
-  - 官方技术交流 Telegram 频道：[https://t.me/ysun_webai](https://t.me/ysun_webai)
-  - QQ 官方交流群：`1131916140`（支持设置中心一键复制）
-  - 官方博客教程：[https://blog.ycu.de5.net/](https://blog.ycu.de5.net/)
-  - 官方 GitHub 仓库：[https://github.com/ysunyang4/webagent](https://github.com/ysunyang4/webagent)
+## 2.0.0 — 2026-11-21 (Major milestone)
+
+- **All-new 3D skeuomorphic branding & visual upgrade**:
+  - A brand-new 3D-style official WebAgent Hero logo and high-resolution app icons (16x16 / 48x48 / 128x128).
+  - The main action drawer is radically simplified, removing unnecessary social clutter so the core features stay clear at a glance.
+- **Settings center fully accordion-based (Accordion Layout)**:
+  - New **Official blog tutorials & getting-started guide** dropdown card, with the author's round avatar and a direct link to the tutorials ([https://blog.ycu.de5.net/](https://blog.ycu.de5.net/)).
+  - Section 1 "Language & local paths", Section 2 "Execution & rate-control strategy", and Section 3 "Extension tools & advanced options" all support independent expand/collapse with smooth animations.
+- **Dedicated Nexus MCP and Nexus Skills Center panels, each independently collapsible**:
+  - The main UI fully separates the dedicated MCP from the Skills library, with independent path binding, one-click trash clearing, vertically independent scrolling lists and per-item inline deletion.
+- **Chrome extension zero-error & elastic self-healing engine**:
+  - Thoroughly cleans code-block prefix debris on platforms such as DeepSeek and ChatGPT (e.g. `nexusCopyDownload`).
+  - A four-level fault-tolerance engine automatically heals Windows single-backslash paths and nested PowerShell hashtable syntax, keeping the Chrome extension management panel 100% green and ready.
+- **100% clean four-language internationalization (zero leakage)**:
+  - Complete coverage of English, Simplified Chinese, Japanese and German. When the language is switched, all UI text, placeholders, toast messages and prompt protocols update dynamically, with no untranslated leftovers.
+- **Official community & communication matrix fully connected**:
+  - Official technical Telegram channel: [https://t.me/ysun_webai](https://t.me/ysun_webai)
+  - Official QQ group: `1131916140` (one-click copy in the settings center)
+  - Official blog tutorials: [https://blog.ycu.de5.net/](https://blog.ycu.de5.net/)
+  - Official GitHub repository: [https://github.com/ysunyang4/webagent](https://github.com/ysunyang4/webagent)
 
 ## 1.3.4 — 2026-11-16
 
-- 新增 **Perplexity（perplexity.ai）**、**Microsoft Copilot（copilot.cloud.microsoft / copilot.microsoft.com）**、**当贝 AI（ai.dangbei.com）** 网页端适配：专属主题、输入框、发送/停止按钮识别、回复解析与新建对话。
-- 三个新平台均纳入统一的截断续写 / 会话续传 / 解析失败自愈流程（AGENT_PLATFORMS）。
-- 油猴脚本头部补全 Gemini / AI Studio / Z.ai 的 @match，与扩展 manifest 保持一致。
-- 版本号升级为 **1.3.4**。
+- Added web adapters for **Perplexity (perplexity.ai)**, **Microsoft Copilot (copilot.cloud.microsoft / copilot.microsoft.com)** and **Dangbei AI (ai.dangbei.com)**: dedicated themes, input boxes, send/stop button detection, reply parsing and new-conversation support.
+- All three new platforms join the unified truncation-continuation / session-resume / parse-failure self-healing flow (AGENT_PLATFORMS).
+- Completed the userscript header @match entries for Gemini / AI Studio / Z.ai, kept consistent with the extension manifest.
+- Version bumped to **1.3.4**.
 
 ## 1.3.2 — 2026-11-15
 
-- 新增 **智谱平台（BigModel 开放平台体验中心、智谱清言与 Z.ai 海外站 `z.ai/chat`）** 网页端原生适配与专属主题（支持 GLM-5.3 体验中心、chatglm.cn 及 z.ai）。
-- 新增 **Google AI Studio（aistudio.google.com）** 原生适配：支持 Chat Prompt / Freeform 提示词输入、Run 执行按钮与流式生成中断检测。
-- 版本规范化进入 1.3.2，新增针对智谱与 AI Studio 的全套自动化测试，总计 140 项测试并全部通过。
+- Added native web adapters and dedicated themes for the **Zhipu platforms (BigModel open-platform experience center, Zhipu Qingyan and the overseas Z.ai site `z.ai/chat`)**, supporting the GLM-5.3 experience center, chatglm.cn and z.ai.
+- Added native **Google AI Studio (aistudio.google.com)** support: Chat Prompt / Freeform prompt input, the Run button and streaming-generation interruption detection.
+- Versioning normalized at 1.3.2, with a full automated test suite for Zhipu and AI Studio — 140 tests in total, all passing.
 
 ## 1.3.12 — 2026-11-15
 
-- 新增独立、持久化的熔断保护开关，扩展弹窗和页面面板均可设置，默认开启。
-- 默认连续调用预算由 4 轮提高到 20 轮，旧的 4 轮配置提升至至少 20 轮；用户在弹窗保存后使用 20 轮。
-- 关闭开关解除已暂停状态，并停用轮次、重复结果与连续失败熔断；Nexus 权限、历史防重放、JSON 校验和独立自动化开关保持有效。
-- 重复保护核对已完成调用的参数与返回结果，不再只凭相同参数拦截变化中的轮询。
-- 实际派发按次计数，失败不遗漏或重复计数，取消/无效调用不计数；连续第 5 次失败回填真实错误并暂停后续调用。
-- 移除草稿写入、未提交工程按钮和非输入框 Enter 对预算的误重置；用户短任务也可重置，旧任务延迟完成不能污染新预算。
-- 增加 18 项回归测试，总计 136 项。
+- Added an independent, persistent circuit-breaker switch, settable in both the extension popup and the page panel, on by default.
+- Default consecutive-call budget raised from 4 rounds to 20; old 4-round configurations are raised to at least 20, and after the user saves in the popup the budget is 20 rounds.
+- Turning the switch off releases an already-tripped state and disables the round, repeated-result and consecutive-failure breakers; Nexus permissions, history anti-replay, JSON validation and the independent automation switches remain in effect.
+- Repeat protection now checks the arguments and returned results of completed calls, instead of blocking in-progress polling on identical arguments alone.
+- Actual dispatches are counted per call; failures are neither missed nor double-counted, and cancelled or invalid calls do not count; the 5th consecutive failure fills back the real error and pauses further calls.
+- Removed budget mis-resets caused by draft writes, uncommitted project buttons and Enter outside the input box; short user tasks can also reset the budget, and late completion of an old task cannot pollute a new one.
+- Added 18 regression tests, 136 in total.
 
 ## 1.3.11 — 2026-11-15
 
-### 新增
+### Added
 
-- Gemini 网页端（gemini.google.com）适配：Quill 多行输入、发送按钮、最新回复“重做”及新会话首条响应。
-- 独立的“自动执行工具调用”和“自动发送工具结果”开关，持久保存用户选择，首次默认关闭。
-- 扩展弹窗中的实时项目权限查询、用户确认的文件/命令权限设置和管理令牌导入。
-- 页面版本、MCP 连接、最近 JSON 解析和自动发送状态诊断。
+- Gemini web adapter (gemini.google.com): Quill multi-line input, the send button, "Redo" on the latest reply and first responses in new sessions.
+- Independent "auto-run tool calls" and "auto-send tool results" switches, persisted across sessions, both off by default on first use.
+- Live project-permission queries in the extension popup, user-confirmed file/command permission settings, and management-token import.
+- Diagnostics for page version, MCP connection, recent JSON parsing and auto-send status.
 
-### 修复
+### Fixed
 
-- 工具结果直填发送栏并保留原有草稿，轻量角落确认替代大结果弹窗。
-- 修复 Gemini 多行文本回读不一致导致的自动发送取消；导航、用户编辑或手动提交仍取消待发送，避免误发与重发。
-- 完整提取超长 MCP JSON，定向修复字符串控制字符、孤立反斜杠和结构尾逗号；不执行无效或截断调用。
-- 修复首条对话路由迁移漏处理、防止历史回复与上一/下一版本重放；真正的用户新任务重置调度步数。
-- 完善 MCP initialize、会话、JSON/SSE ID 匹配、协议协商、分页和清理，失败写操作不重放。
-- 区分文件读写与命令执行权限，使用实时结果，不把命令关闭误报为文件只读。
-- 修复 Windows CRLF 检出导致的测试 fixture 代码截取错误，加入 LF/CRLF 回归测试。
+- Tool results are filled directly into the input box while preserving the existing draft; a lightweight corner confirmation replaces the large result popup.
+- Fixed auto-send cancellation caused by inconsistent multi-line text read-back on Gemini; navigation, user edits or manual submission still cancel a pending send, preventing misfires and duplicates.
+- Complete extraction of over-long MCP JSON, with targeted repair of string control characters, stray backslashes and structural trailing commas; invalid or truncated calls are never executed.
+- Fixed missed first-conversation route migration and replay across historical replies and previous/next versions; a genuine new user task resets the scheduling step count.
+- Completed MCP initialize, sessions, JSON/SSE ID matching, protocol negotiation, pagination and cleanup; failed write operations are not replayed.
+- File read/write and command-execution permissions are distinguished and use live results, so command execution being off is never misreported as files being read-only.
+- Fixed test-fixture code extraction broken by Windows CRLF checkouts, with LF/CRLF regression tests added.
 
-### 安全与行为边界
+### Security & behavior boundaries
 
-- 管理修改仅接受扩展 action popup、已保存项目和允许的权限枚举；网页 AI 无权提升权限。
-- 令牌不进入网页配置/提示词/剪贴板；Bridge Token 仅发送给配置的本机 MCP 源。
-- 本地代理限定 HTTP loopback 地址、允许端口和精确健康/MCP 路径，拒绝重定向及凭证 URL。
-- 停用自动限流重试、自动切新会话和自动补发续写；自动发送无 Enter 兜底或重复提交。
-- 原生命令工具遵守 Nexus 项目权限与审批，不宣称提供操作系统级隔离。
+- Management changes are accepted only from the extension action popup, saved projects and allowed permission enums; the web AI has no authority to elevate permissions.
+- Tokens never enter web configuration, prompts or the clipboard; the Bridge Token is sent only to the configured local MCP origin.
+- The local proxy is restricted to HTTP loopback addresses, allowed ports and exact health/MCP paths, and rejects redirects and credential-bearing URLs.
+- Automatic rate-limit retries, automatic new-session switching and automatic continuation re-sends are disabled; auto-send has no Enter fallback or duplicate submission.
+- Native command tools obey Nexus project permissions and approvals, and do not claim to provide OS-level isolation.
 
-### 验证与升级
+### Verification & upgrading
 
-- 118 项无第三方依赖测试，CI 覆盖 Windows/Linux × Node 22/24。
-- 已在真实 Gemini 对话中验证项目查询和长文件创建的执行、反馈自动发送与确认闭环。
-- 加载完整扩展目录；先保存草稿，再重载扩展并刷新 AI 网页。不能仅将 content.js 作为独立油猴脚本安装。
-- 项目 ID/目录默认留空，旧的自动化选择不会被更新重置；个人配置、令牌和实测文件不随发行发布。
+- 118 dependency-free tests; CI covers Windows/Linux × Node 22/24.
+- Verified in a real Gemini conversation: project queries and long-file creation, with execution, automatic feedback sending and the confirmation loop closed.
+- Load the complete extension directory; save drafts first, then reload the extension and refresh the AI page. Do not install content.js alone as a standalone userscript.
+- Project ID/directory are empty by default; old automation choices are not reset by updates; personal configuration, tokens and test files are not shipped with releases.
 
-[返回 README](README.md) · [详细使用指南](USAGE.md)
+[Back to README](README.md) · [Detailed Usage Guide](USAGE.md)

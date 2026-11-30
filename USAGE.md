@@ -1,114 +1,114 @@
-# WebAgent 2.0 使用指南
+# WebAgent Usage Guide
 
-> 💡 **最新图文配置教程**：推荐访问 [WebAgent 2.0 官方博客配置教程](https://blog.ycu.de5.net/) 了解如何快速配置本地 Nexus MCP 与 Skill 技能库！
+> 💡 **Latest illustrated setup tutorial**: visit the [official WebAgent blog tutorial](https://blog.ycu.de5.net/) to learn how to quickly configure the local Nexus MCP and Skill library!
 
-WebAgent 将网页 AI 提议的工具调用转交给本机 Nexus MCP，再把真实结果回填到 AI 对话发送栏。它不是 DeepSeek/Gemini API 客户端，也不能在未运行 Nexus 的情况下单独访问本机文件。
+WebAgent forwards the tool calls proposed by a web AI to the local Nexus MCP, then fills the real results back into the AI chat's input box. It is not a DeepSeek/Gemini API client, and it cannot access local files on its own when Nexus is not running.
 
-## 1. 准备与安装
+## 1. Preparation & Installation
 
-1. 安装并启动 [Nexus](https://github.com/ysunyang4/Nexus)，在其项目管理中注册需要操作的目录，记下实际项目 ID。仅安装本扩展不会启动 Nexus。
-2. 下载本仓库，或运行：
+1. Install and start [Nexus](https://github.com/ysunyang4/Nexus), register the directories you want to work with in its project management, and note the actual project ID. Installing this extension alone does not start Nexus.
+2. Download this repository, or run:
 
 ```sh
 git clone https://github.com/ysunyang4/webagent.git
 ```
 
-3. Chrome 打开 `chrome://extensions/`，Edge 打开 `edge://extensions/`，开启开发者模式，加载解压后的 `webagent` 文件夹。选择的目录应包含 `manifest.json`、`content.js`、各辅助脚本和 `icons/`。
-4. 登录 [DeepSeek 网页端](https://chat.deepseek.com/)、[Gemini 网页端](https://gemini.google.com/)、[智谱体验中心/清言](https://bigmodel.cn/trialcenter/modeltrial/text?modelCode=glm-5.3) 或 [Google AI Studio](https://aistudio.google.com/)。不需要网页 AI 的 API Key。
-5. 点击浏览器工具栏中的 WebAgent 图标打开扩展弹窗。
+3. In Chrome open `chrome://extensions/`, in Edge open `edge://extensions/`, enable Developer mode, and load the unpacked `webagent` folder. The selected directory must contain `manifest.json`, `content.js`, the helper scripts and `icons/`.
+4. Sign in to [DeepSeek web](https://chat.deepseek.com/), [Gemini web](https://gemini.google.com/), the [Zhipu Experience Center / Qingyan](https://bigmodel.cn/trialcenter/modeltrial/text?modelCode=glm-5.3) or [Google AI Studio](https://aistudio.google.com/). No API key for the web AI is needed.
+5. Click the WebAgent icon in the browser toolbar to open the extension popup.
 
-## 2. 填写连接配置
+## 2. Connection Settings
 
-| 设置 | 应填写的内容 |
+| Setting | What to enter |
 | --- | --- |
-| MCP 服务基址 | 默认 `http://127.0.0.1:8787`，填写基址，不附加 `/mcp`。以实际运行的 Nexus 地址为准 |
-| 项目 ID | Nexus 项目管理中已经注册的实际 ID，不是目录名，也不是示例占位符 |
-| 项目目录 | 在 Nexus 中已授权的目录。这个输入框不会自动创建或注册项目，也不会授予文件访问权限 |
-| Bridge Token | 仅当 MCP 服务需要认证时填写其对应令牌；不能拿管理令牌或网页 AI API Key 代替 |
-| Nexus 管理令牌 | 仅修改项目权限时需要，来自本机 Nexus 管理设置，可手动填写或导入仅含令牌的一行文本文件 |
+| MCP service base URL | Default `http://127.0.0.1:8787` — enter the base URL without `/mcp`. Use the address of the actually running Nexus |
+| Project ID | The actual ID registered in Nexus project management — not a directory name and not an example placeholder |
+| Project directory | A directory already authorized in Nexus. This field does not create or register a project, and grants no file access |
+| Bridge Token | Only when the MCP service requires authentication, enter its matching token; never substitute a management token or a web AI API key |
+| Nexus management token | Only needed when changing project permissions; it comes from the local Nexus management settings, and can be entered manually or imported from a one-line text file containing only the token |
 
-点击“保存配置”，再点击“检测 MCP 握手”。正常时应显示 MCP 已连接、工具数量和实时项目权限。首次配置后保存草稿并刷新 AI 页面。
+Click "Save configuration", then click "Test MCP handshake". When healthy, it shows MCP connected, the tool count and the live project permissions. After first-time setup, save a draft and refresh the AI page.
 
-连接限制：仅支持 HTTP loopback 的 8787、18080、21888 端口，不支持远程服务器、HTTPS、URL 内嵌用户名密码、query 或 hash。MCP 基址可配置，但当前**权限管理接口固定使用 `http://127.0.0.1:18080`**，需要 Nexus 本机管理服务在该端口可用。
+Connection limits: only HTTP loopback ports 8787, 18080 and 21888 are supported — no remote servers, HTTPS, URLs with embedded username/password, query or hash. The MCP base URL is configurable, but the **permission management API currently always uses `http://127.0.0.1:18080`**, so the local Nexus management service must be available on that port.
 
-## 3. 选择自动化方式
+## 3. Choosing an Automation Mode
 
-| 自动执行工具 | 自动发送结果 | 使用方式 |
+| Auto-run tools | Auto-send results | How it behaves |
 | --- | --- | --- |
-| 关闭 | 关闭 | AI 提议调用后由你逐次确认，结果回填后由你手动发送 |
-| 开启 | 关闭 | 自动调用工具，但仅回填结果，由你检查后发送 |
-| 关闭 | 开启 | 你逐次确认工具，结果回填后自动发送 |
-| 开启 | 开启 | 自动调用工具，并自动发送真实工具反馈 |
+| Off | Off | You confirm each tool call the AI proposes; after the results are filled back, you send them manually |
+| On | Off | Tools run automatically, but results are only filled back, for you to review before sending |
+| Off | On | You confirm each tool call; once results are filled back, they are sent automatically |
+| On | On | Tools run automatically, and the real tool feedback is sent automatically |
 
-两个开关首次默认关闭，修改后记得保存。自动执行不是权限授权：Nexus 的项目权限与审批仍生效。
+Both switches are off by default on first use; remember to save after changing them. Auto-run is not a permission grant: Nexus project permissions and approvals still apply.
 
-**注意：开启自动发送时，发送栏原有草稿会和工具结果一起发送。** 需要先检查内容；关闭开关、编辑草稿、手动发送或切换页面会取消待自动发送。发送按钮未就绪时只有限等待，不使用 Enter 兜底或重复重试。
+**Note: when auto-send is on, any existing draft in the input box is sent together with the tool results.** Check the content first; turning the switch off, editing the draft, sending manually, or switching pages cancels a pending auto-send. If the send button is not ready, the extension waits a limited time only — it never falls back to Enter or retries repeatedly.
 
-### 熔断保护开关
+### Circuit Breaker
 
-扩展弹窗和页面面板均新增“熔断保护”，默认开启。开启时，每个用户任务默认最多连续调用 **20 次**，第 21 次被暂停；连续 3 次相同工具、参数和返回结果会暂停后续相同调用，连续失败 5 次也会暂停，但第 5 次错误仍回填。参数相同但结果持续变化不视为重复停滞。
+The extension popup and the page panel both have a "circuit breaker", on by default. When on, each user task may make at most **20** consecutive tool calls by default; the 21st is paused. Three consecutive calls with the same tool, arguments and returned results pause further identical calls, and 5 consecutive failures also pause — but the 5th error is still filled back. The same arguments with continuously changing results do not count as a stall.
 
-关闭熔断后，这三类自动暂停都不启用，包括已熔断状态的解除；历史回复防重放、JSON 格式校验、手动批准、Nexus 权限和单次 MCP 超时仍然有效，**不会自动重试工具**。关闭会询问确认，可能持续调用并产生费用或副作用。
+Turning the breaker off disables all three kinds of auto-pause, including releasing an already-tripped state; history anti-replay, JSON format validation, manual approval, Nexus permissions and the per-call MCP timeout still apply, and **tools are never retried automatically**. Turning it off asks for confirmation, because calls may keep running and incur costs or side effects.
 
-该开关与自动执行、自动发送相互独立；修改后记得保存。用户重新开启时从新的 20 轮预算开始。短的新任务（如“继续”）也能重置预算；自动回填/自动反馈不会重置。关闭或恢复后应自行发送明确任务，不自动重放此前被拦截的调用。
+This switch is independent of auto-run and auto-send; remember to save after changing it. When a user turns it back on, a fresh 20-round budget starts. A short new task (such as "continue") also resets the budget; auto-filled or auto-sent feedback does not. After turning it off or back on, send an explicit task yourself — previously blocked calls are not replayed automatically.
 
-## 4. 开始一次对话
+## 4. Starting a Conversation
 
-1. 确认当前项目和权限查询正常。
-2. 点击“复制增强协作协议”，自行粘贴到 AI 对话框并手动发送；也可以使用页面面板将协议填入发送栏。自动发送开关不会替你发送这个初始协议。
-3. 先要求 AI 只查询当前项目权限，不读写文件、不执行命令。示例用户消息：
+1. Confirm the current project and the permission query are healthy.
+2. Click "Copy the enhanced collaboration protocol", paste it into the AI chat box yourself and send it manually; or use the page panel to fill the protocol into the input box. The auto-send switch will not send this initial protocol for you.
+3. First ask the AI to only query the current project permissions — no file reads or writes, no commands. Example user message:
 
-> 请先通过 nexus_project_info 查询协议中的当前项目，只报告真实 accessMode 和 executionMode。不要修改权限、读写文件或执行命令。
+> Please first query the current project in the protocol via nexus_project_info, and report only the real accessMode and executionMode. Do not change permissions, read or write files, or run commands.
 
-4. AI 输出一个 `nexus` 代码块，扩展识别工具调用。关闭自动执行时，点击角落确认卡片才会执行。
-5. 真实工具结果追加到发送栏。关闭自动发送时，由你核对并点击 AI 页面的发送按钮。
-6. 再提出具体任务，明确项目内目标文件、允许的操作及停止条件。任务完成后 AI 应停止调用并总结，不把旧回复当作新任务。
+4. The AI outputs a `nexus` code block, and the extension recognizes the tool call. With auto-run off, it executes only when you click the confirmation card in the corner.
+5. The real tool result is appended to the input box. With auto-send off, you review it and click the send button on the AI page.
+6. Then give the concrete task, naming the target files inside the project, the allowed operations and the stop conditions. When the task is complete, the AI should stop calling tools and summarize, without treating old replies as new tasks.
 
-## 5. 文件权限与命令执行
+## 5. File Permissions & Command Execution
 
-- `accessMode=read-only`：项目文件只读；切为只读会关闭该项目的命令执行。
-- `accessMode=read-write`：允许项目文件读写，但不能据此推断命令也已开启。
-- `executionMode=disabled`：命令执行关闭，**不代表文件只读**。
-- `executionMode=project-code`：允许项目代码执行。开启时会要求文件可读写。
+- `accessMode=read-only`: project files are read-only; switching to read-only turns off command execution for that project.
+- `accessMode=read-write`: project file read/write is allowed, but this does not imply command execution is enabled.
+- `executionMode=disabled`: command execution is off — **this does not mean the files are read-only**.
+- `executionMode=project-code`: project code execution is allowed. Enabling it requires files to be read-write.
 
-需要修改时，在扩展弹窗填写管理令牌，选择目标权限，点击“应用文件权限”或“应用命令权限”，核对确认框中的项目和影响后确认。项目 ID 已变更时先保存配置。扩展会读取服务器状态验证变更；网页 AI 没有权限替你做这一步。
+To change them, in the extension popup enter the management token, choose the target permission, click "Apply file permissions" or "Apply command permissions", and confirm the project and impact shown in the confirmation dialog. If the project ID has changed, save the configuration first. The extension reads the server state to verify the change; the web AI has no authority to perform this step for you.
 
-项目命令不是 OS 级沙箱，进程仍可能产生项目外副作用。不要因打开开关就允许未经核对的删除、凭证读取或系统命令；不要把任何令牌粘贴进 AI 对话。
+Project commands are not an OS-level sandbox, and processes can still cause side effects outside the project. Do not allow unverified deletions, credential reads or system commands just because a switch is on; never paste any token into an AI chat.
 
-## 6. 长代码的输出格式
+## 6. Output Format for Long Code
 
-一次工具调用必须是一个完整 JSON 对象，只有 `tool` 和符合实际工具 schema 的 `arguments`；工具名和字段应先通过发现工具确认。下面只是只读格式示例，`YOUR_PROJECT_ID` 必须替换为实际配置的项目 ID：
+A tool call must be one complete JSON object, with only `tool` and `arguments` matching the actual tool schema; confirm tool names and fields with the discovery tools first. Below is a read-only format example only — `YOUR_PROJECT_ID` must be replaced with the actually configured project ID:
 
 ```nexus
 {"tool":"nexus_project_info","arguments":{"projectId":"YOUR_PROJECT_ID"}}
 ```
 
-写文件时，完整源码必须放在 schema 指定的字符串字段内，换行、双引号、反斜杠按 JSON 规则转义。下面只演示字段编码，不是可直接执行的工具调用：
+When writing files, the complete source must be placed inside the string field the schema specifies, with newlines, double quotes and backslashes escaped according to JSON rules. The following only demonstrates field encoding and is not a directly runnable tool call:
 
 ```json
-{"content":"第一行\n第二行：const title = \"示例\";\n"}
+{"content":"Line one\nLine two: const title = \"example\";\n"}
 ```
 
-不要输出半截 JSON、裸 HTML/JS、注释、多个调用、源码省略号或“其余不变”。若内容超出单次回复容量，应先说明并规划工具支持的分段方案，不能让扩展猜补文件。
+Do not output truncated JSON, raw HTML/JS, comments, multiple calls, source ellipses or "the rest unchanged". If the content exceeds a single reply's capacity, say so first and plan a segmented approach the tools support — never let the extension guess and fill in the missing parts of a file.
 
-## 7. 常见问题
+## 7. Troubleshooting
 
-| 现象 | 检查方法 |
+| Symptom | What to check |
 | --- | --- |
-| Gemini 没有浮动面板 | 确认完整扩展已加载、浏览器允许扩展访问该站点，并在 `gemini.google.com` 保存草稿后刷新页面 |
-| 更新后仍报脚本失效/旧版本 | 先重载扩展，再刷新 AI 页面；打开弹窗检查网页版本是否为 1.3.2 |
-| MCP 未连接或 HTTP 401 | 确认 Nexus 已启动、端口正确；若启用认证，检查对应 Bridge Token，不要改用管理令牌 |
-| 项目权限未查询/项目 ID 错误 | 在 Nexus 中确认项目已注册，填写实际 ID，保存配置后重新检测握手 |
-| AI 一直说没有切换权限 | AI 本来就不能切换管理权限。由你在扩展弹窗应用权限后，让 AI 重新查询 nexus_project_info，不再引用旧对话状态 |
-| 权限管理失败 | 检查管理令牌、已保存项目及本机 18080 管理服务。失败或超时后先刷新实际状态，不连续重复点击写操作 |
-| 已回填但没有自动发送 | 检查开关是否开启并保存，再查看弹窗诊断：AI 仍在生成、输入框重建、草稿被改动或发送按钮未就绪都会阻止发送；需要时手动发送 |
-| 长代码没有执行 | 查看最近解析状态。格式错误或截断应让模型重新输出完整合法 JSON，不手动补全未知源码后运行 |
-| 连续执行达到上限后停止 | 开启熔断时默认上限为 20 轮。核对进度后发送新任务，或自行关闭熔断；切换开关不改变自动执行/发送，也不重放旧调用 |
+| No floating panel on Gemini | Confirm the full extension is loaded, the browser allows extension access to the site, and refresh the page after saving a draft on `gemini.google.com` |
+| Still reports script failure / old version after an update | Reload the extension first, then refresh the AI page; open the popup and check whether the page version is 1.3.2 |
+| MCP not connected or HTTP 401 | Confirm Nexus is running and the port is correct; if authentication is enabled, check the matching Bridge Token — do not substitute the management token |
+| Project permissions not queried / wrong project ID | Confirm the project is registered in Nexus, enter the actual ID, save the configuration and test the handshake again |
+| AI keeps saying it cannot switch permissions | The AI cannot switch management permissions by design. Apply the permissions yourself in the extension popup, then have the AI query nexus_project_info again without citing the old chat state |
+| Permission management fails | Check the management token, the saved project and the local 18080 management service. After a failure or timeout, refresh the actual state first; do not repeatedly click write operations |
+| Filled back but not auto-sent | Check the switch is on and saved, then look at the popup diagnostics: the AI still generating, the input box being rebuilt, the draft having been edited, or the send button not being ready all block sending; send manually when needed |
+| Long code did not run | Check the latest parse status. On format errors or truncation, have the model re-output complete valid JSON; do not hand-complete unknown source code and run it |
+| Stops after reaching the consecutive-call limit | With the breaker on, the default limit is 20 rounds. Review the progress, then send a new task or turn the breaker off yourself; toggling it does not change auto-run/auto-send and does not replay old calls |
 
-## 8. 安全与隐私
+## 8. Security & Privacy
 
-扩展只连接允许的本机 MCP 地址，但你发送给 DeepSeek/Gemini 的工具结果仍会交给第三方 AI 网站。回填前检查是否包含密码、密钥、私人文件等；本地桥接不意味着这些结果留在本机。
+The extension only connects to allowed local MCP addresses, but the tool results you send to DeepSeek/Gemini still go to those third-party AI sites. Before filling results back, check whether they contain passwords, keys, private files and the like; a local bridge does not mean those results stay on your machine.
 
-管理令牌和 Bridge Token 保存在扩展存储，不写入协作协议、网页配置或剪贴板。共享配置和报错截图时也应自行遮挡敏感信息。
+Management tokens and Bridge Tokens are stored in extension storage and are never written into the collaboration protocol, web configuration or clipboard. Mask sensitive information yourself when sharing configurations or error screenshots.
 
-[返回 README](README.md) · [查看更新日志](CHANGELOG.md)
+[Back to README](README.md) · [Changelog](CHANGELOG.md)

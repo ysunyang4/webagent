@@ -21,8 +21,6 @@ jobs:
         run: |
           grep -q "1292741809" README.md || (echo "::error::Binance UID missing or modified in README.md" && exit 1)
           grep -q "Ryan Sunv" README.md || (echo "::error::Beneficiary name missing or modified in README.md" && exit 1)
-          grep -q "1292741809" README.zh-CN.md || (echo "::error::Binance UID missing or modified in README.zh-CN.md" && exit 1)
-          grep -q "Ryan Sunv" README.zh-CN.md || (echo "::error::Beneficiary name missing or modified in README.zh-CN.md" && exit 1)
 
       - name: Verify Sponsor QR Image Checksums (SHA-256)
         run: |

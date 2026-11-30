@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "WebAgent 2.0 (Web AI MCP Orchestrator)",
   "version": "2.0.1",
-  "description": "WebAgent 2.0 专用浏览器扩展，无缝将 DeepSeek / ChatGPT / Kimi / 豆包 / 通义千问 (Qwen) / Duck.ai / Dola / Gemini / AI Studio / Z.ai / Perplexity / Copilot / 当贝 AI 等主流网页端连接至本地智能体核心与 MCP 桥接。支持双独立折叠面板、全自动化执行、智能上下文自愈与多语言国际化。",
+  "description": "The dedicated WebAgent browser extension — seamlessly connect DeepSeek / ChatGPT / Kimi / Doubao / Qwen / Duck.ai / Dola / Gemini / AI Studio / Z.ai / Perplexity / Copilot / Dangbei AI and other mainstream web AI chats to your local agent core and MCP bridge. Dual independent collapsible panels, full-auto execution, smart context self-healing, and multilingual internationalization.",
   "permissions": [
     "storage",
     "activeTab",
