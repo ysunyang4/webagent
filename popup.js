@@ -6,7 +6,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   const I18N = {
     'en-US': {
       title: 'WebAgent Control Center',
-      versionText: 'v2.0.4 (Web AI MCP Orchestrator)',
+      versionText: 'v2.0.5 (Web AI MCP Orchestrator)',
       checking: 'Checking...',
       online: 'Online',
       offline: 'Offline (Please start desktop app)',
@@ -42,7 +42,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     },
     'zh-CN': {
       title: 'WebAgent 控制中心',
-      versionText: 'v2.0.4 (网页 AI MCP 桥接器)',
+      versionText: 'v2.0.5 (网页 AI MCP 桥接器)',
       checking: '检测中...',
       online: '在线',
       offline: '离线 (请启动桌面端)',
@@ -78,7 +78,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     },
     'ja-JP': {
       title: 'WebAgent コントロールセンター',
-      versionText: 'v2.0.4 (Web AI MCP ブリッジ)',
+      versionText: 'v2.0.5 (Web AI MCP ブリッジ)',
       checking: '確認中...',
       online: 'オンライン',
       offline: 'オフライン (デスクトップアプリを起動してください)',
@@ -114,7 +114,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     },
     'de-DE': {
       title: 'WebAgent Kontrollzentrum',
-      versionText: 'v2.0.4 (Web AI MCP Brücke)',
+      versionText: 'v2.0.5 (Web AI MCP Brücke)',
       checking: 'Prüfen...',
       online: 'Online',
       offline: 'Offline (Bitte Desktop-App starten)',

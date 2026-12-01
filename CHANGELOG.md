@@ -1,13 +1,22 @@
 # Changelog
 
+## 2.0.5 — 2026-12-01 (Security)
+
+- **Settings no longer copied into the page.** Versions up to 2.0.4 copied the extension's saved settings (chrome.storage.local) into the AI site's own localStorage under `__gm_*` keys, and wrote new settings there too. The site's scripts could read them, including local paths such as the workspace and skills folders and the saved task handover state. Settings now stay in chrome.storage.local and in memory inside the extension.
+- **Cleanup on upgrade**: on each supported site, 2.0.5 deletes any `__gm_*` keys that older versions left in that site's localStorage.
+- The token field stays removed; WebAgent does not store a Nexus token.
+- Supported sites are unchanged. After you upgrade, reload the extension and check that the site you use is still in the supported list.
+
 ## 2.0.4 — 2026-12-01 (Fixes for 2.0.3)
 
 - **Popup version label**: the Chinese, Japanese and German popups showed v1.3.4. They now show the real version.
 - **README**: removed a leftover copy of the old platform table that still listed ChatGPT, Doubao and Dola, and a stale note about hosts that are no longer in `manifest.json`.
 - No change to supported sites or behavior. After you upgrade, check that the site you use is still in the supported list: DeepSeek, Google Gemini, Google AI Studio, Kimi, Qwen, Z.ai and Duck.ai.
+- **Update**: 2.0.4 still copies settings into the page's localStorage. Use 2.0.5.
 
 ## 2.0.3 — 2026-12-01 (Supported sites)
 
+- **Update**: the 2.0.3 package shipped a README with a leftover copy of the old platform table, and the Chinese, Japanese and German popups showed v1.3.4. It also copies settings into the page's localStorage. Use 2.0.5.
 - **Supported sites are now**: DeepSeek, Google Gemini, Google AI Studio, Kimi, Qwen, Z.ai and Duck.ai.
 - **ChatGPT removed from the extension.** ChatGPT now connects to Nexus directly through the MCP tunnel built into Nexus (Settings → AI Connections → ChatGPT & Tunnel). After you upgrade, the WebAgent pill no longer appears on chatgpt.com; set up the tunnel instead.
 - **Removed unverified sites**: Doubao, Dola, Perplexity, Microsoft Copilot and Dangbei. The pill no longer appears on those sites.
