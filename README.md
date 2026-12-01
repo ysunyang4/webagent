@@ -79,21 +79,9 @@ WebAgent injects native, site-adaptive tool execution hooks into the following w
 | **Z.ai** | `chat.z.ai` / `zchat.z.ai` | Zhipu international site |
 | **Duck.ai** | `duck.ai` / DuckDuckGo AI Chat pages | — |
 
-**ChatGPT does not use WebAgent.** From 2.0.3 it connects to Nexus directly through Nexus's built-in MCP tunnel (Settings → AI Connections → ChatGPT & Tunnel). See the [ChatGPT tunnel guide](https://blog.ycu.de5.net/2026/11/30/nexus-tutorial-05-pro-ai-clients/).
+**ChatGPT does not use WebAgent.** From 2.0.3 it connects to Nexus directly through Nexus's built-in MCP tunnel (Settings → AI Connections → ChatGPT & Tunnel). See the [ChatGPT tunnel guide](https://blog.ycu.de5.net/2026/11/30/nexus-tutorial-05-pro-clients/).
 
 Doubao, Dola, Perplexity, Microsoft Copilot and Dangbei were removed in 2.0.3. They were never verified by the maintainer.
-
---- | :--- | :--- |
-| **DeepSeek (V3 & R1)** | `chat.deepseek.com` | Thinking process preservation, automatic continuation on token overflow |
-| **OpenAI ChatGPT** | `chatgpt.com` / `chat.openai.com` | ProseMirror DOM adaptation, multi-turn tool auto-fill |
-| **Google Gemini** | `gemini.google.com` | Quill editor integration, multi-line recovery, autonomous execution |
-| **Google AI Studio** | `aistudio.google.com` | Chat Prompt / Freeform runner, stream interruption handling |
-| **Kimi (Moonshot)** | `kimi.ai` / `kimi.moonshot.cn` | Session auto-handover, long prompt resilience |
-| **Qwen (Tongyi)** | `chat.qwen.ai` / `tongyi.aliyun.com` | Native theme, multi-turn loop feedback |
-| **Doubao (ByteDance)**| `doubao.com` | Real-time status detection, message input binding |
-| **Dola** | `dola.com` | Page snapshot capture and continuous tool execution |
-
-`manifest.json` also contains hosts for Perplexity, Microsoft Copilot, Duck.ai, Dangbei (当贝), z.ai and kimi.com. These are not tested or verified by the maintainer and are not listed above.
 
 ---
 
@@ -177,8 +165,8 @@ If **WebAgent** has enhanced your daily AI workflow or boosted your productivity
 | :--- | :--- | :--- |
 | **Crypto (USDT / USDC)** | **UID: `1292741809`** · Name: **Ryan Sunv** | Direct internal transfer via Binance Pay |
 | **Crypto (USDT, on-chain)** | **Address: `TPRrDW8DGsrDmcnWvanTbFz7XEJuywu21i`** · Network: **TRON (TRC-20)** | From any wallet or exchange — just select the **TRON (TRC-20)** network when sending |
-| **WeChat Reward** | Official WeChat Reward QR code | Scan only from the official image above |
-| **Alipay Appreciation** | Official Alipay Appreciation QR code | Scan only from the official image above |
+| **WeChat Reward** | Official WeChat Reward QR code | Scan the QR code in this section |
+| **Alipay Appreciation** | Official Alipay Appreciation QR code | Scan the QR code in this section |
 | **Ko-fi** | [https://ko-fi.com/ryansun](https://ko-fi.com/ryansun) | Buy me a coffee via Ko-fi (PayPal) |
 
 > ☕ **Every tip, big or small, means the world to me.** Your support helps me keep improving this project — making it more complete, more polished, and more powerful. Thank you for helping it grow.
