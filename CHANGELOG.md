@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.0.3 — 2026-12-01 (Supported sites)
+
+- **Supported sites are now**: DeepSeek, Google Gemini, Google AI Studio, Kimi, Qwen, Z.ai and Duck.ai.
+- **ChatGPT removed from the extension.** ChatGPT now connects to Nexus directly through the MCP tunnel built into Nexus (Settings → AI Connections → ChatGPT & Tunnel). After you upgrade, the WebAgent pill no longer appears on chatgpt.com; set up the tunnel instead.
+- **Removed unverified sites**: Doubao, Dola, Perplexity, Microsoft Copilot and Dangbei. The pill no longer appears on those sites.
+- **Gemini**: turn Thinking mode off before use. Thinking mode is not supported yet and will be adapted in a future version.
+- **If you upgrade from an older version**: reload the extension, then open a chat on one of the sites above and check that the pill appears. If you used WebAgent on a removed site, it will no longer load there.
+
 ## 2.0.2 — 2026-12-01 (Privacy)
 
 - **No remote requests**: removed the version check that called a remote server on install and whenever the popup opened. The extension now talks only to your local Nexus.

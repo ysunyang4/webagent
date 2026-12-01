@@ -6,7 +6,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   const I18N = {
     'en-US': {
       title: 'WebAgent Control Center',
-      versionText: 'v2.0.2 (Web AI MCP Orchestrator)',
+      versionText: 'v2.0.3 (Web AI MCP Orchestrator)',
       checking: 'Checking...',
       online: 'Online',
       offline: 'Offline (Please start desktop app)',
@@ -74,7 +74,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       saveConfig: '💾 保存配置',
       saved: '✅ 已保存',
       copied: '✅ 协议已复制',
-      footerTip: '💡 提示：在 DeepSeek / ChatGPT / Duck.ai 等页面顶部已自动浮动药丸面板'
+      footerTip: '💡 提示：在 DeepSeek / Gemini / Duck.ai 等页面顶部已自动浮动药丸面板'
     },
     'ja-JP': {
       title: 'WebAgent コントロールセンター',

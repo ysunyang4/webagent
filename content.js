@@ -8,14 +8,10 @@
 // @name         WebAgent 2.0 (Web AI MCP Bridge)
 // @namespace    https://github.com/ysunyang4/WebAgent
 // @version      1.3.4
-// @description  WebAgent 2.0 专用油猴脚本，无缝将 DeepSeek / ChatGPT / Kimi / 豆包 / 通义千问 (Qwen) / Duck.ai / Dola / Perplexity / Copilot / 当贝 AI 网页端连接至本地 WebAgent (127.0.0.1:18080 / :8787)。原生支持标准 MCP 工具调用、全盘文件读写、终端命令行执行、Android 自动化及多大模型自愈调度。
+// @description  WebAgent 2.0 专用油猴脚本，无缝将 DeepSeek / Gemini / Google AI Studio / Kimi / 通义千问 (Qwen) / Z.ai / Duck.ai 网页端连接至本地 WebAgent (127.0.0.1:18080 / :8787)。原生支持标准 MCP 工具调用、全盘文件读写、终端命令行执行、Android 自动化及多大模型自愈调度。
 // @author       WebAgent Core
 // @match        https://chat.deepseek.com/*
 // @match        https://*.deepseek.com/*
-// @match        https://chatgpt.com/*
-// @match        https://*.chatgpt.com/*
-// @match        https://chat.openai.com/*
-// @match        https://*.openai.com/*
 // @match        https://kimi.ai/*
 // @match        https://www.kimi.ai/*
 // @match        https://*.kimi.ai/*
@@ -23,9 +19,6 @@
 // @match        https://*.kimi.moonshot.cn/*
 // @match        https://kimi.com/*
 // @match        https://*.kimi.com/*
-// @match        https://www.doubao.com/*
-// @match        https://doubao.com/*
-// @match        https://*.doubao.com/*
 // @match        https://duck.ai/*
 // @match        https://*.duck.ai/*
 // @match        https://duckduckgo.com/chat*
@@ -36,20 +29,10 @@
 // @match        https://chat.qwen.ai/*
 // @match        https://*.qwen.ai/*
 // @match        https://tongyi.aliyun.com/*
-// @match        https://www.dola.com/*
-// @match        https://dola.com/*
-// @match        https://*.dola.com/*
 // @match        https://gemini.google.com/*
 // @match        https://aistudio.google.com/*
 // @match        https://zchat.z.ai/*
 // @match        https://chat.z.ai/*
-// @match        https://www.perplexity.ai/*
-// @match        https://perplexity.ai/*
-// @match        https://*.perplexity.ai/*
-// @match        https://copilot.cloud.microsoft/*
-// @match        https://copilot.microsoft.com/*
-// @match        https://ai.dangbei.com/*
-// @match        https://*.dangbei.com/*
 // @grant        GM_setValue
 // @grant        GM_getValue
 // @grant        GM_xmlhttpRequest
@@ -232,24 +215,18 @@
     }
 
   // =========================================================================
-  // 1. 平台识别与专属主题配置 (DeepSeek / ChatGPT / Kimi / 豆包 / Duck.ai / Qwen / Dola / Perplexity / Copilot / 当贝 AI)
+  // 1. 平台识别与专属主题配置 (DeepSeek / Gemini / AI Studio / Kimi / Qwen / Z.ai / Duck.ai)
   // =========================================================================
   function detectPlatform() {
     const host = (window.location.hostname || "").toLowerCase();
     const href = (window.location.href || "").toLowerCase();
-    if (host.includes("chatgpt") || host.includes("openai") || href.includes("chatgpt.com") || href.includes("openai.com")) return "chatgpt";
     if (host.includes("deepseek") || href.includes("deepseek.com")) return "deepseek";
     if (host.includes("kimi") || host.includes("moonshot") || href.includes("kimi.ai") || href.includes("kimi.moonshot.cn") || href.includes("kimi.com")) return "kimi";
-    if (host.includes("doubao") || href.includes("doubao.com")) return "doubao";
     if (host.includes("duck.ai") || host.includes("duckduckgo") || href.includes("duck.ai") || href.includes("duckduckgo.com")) return "duckai";
     if (host.includes("qwen") || host.includes("tongyi") || href.includes("qwen.ai") || href.includes("tongyi.aliyun.com")) return "qwen";
-    if (host.includes("dola") || href.includes("dola.com")) return "dola";
     if (host === "gemini.google.com" || host.endsWith(".gemini.google.com")) return "gemini";
     if (host === "aistudio.google.com") return "aistudio";
     if (host === "z.ai" || host.endsWith(".z.ai")) return "zai";
-    if (host === "perplexity.ai" || host.endsWith(".perplexity.ai")) return "perplexity";
-    if (host === "copilot.cloud.microsoft" || host.endsWith(".copilot.cloud.microsoft") || host === "copilot.microsoft.com") return "copilot";
-    if (host === "dangbei.com" || host.endsWith(".dangbei.com")) return "dangbei";
     return "unknown";
   }
 
@@ -832,7 +809,7 @@
       skillsCopied: "Skill prompt applied to chat!",
       skillsLoading: "Loading Nexus tools...",
       injectSkillsProtocolBtn: "Inject Exclusive Protocol & Send",
-      skillsCardNotice: "Supported in Gemini, ChatGPT & DeepSeek: Web AI directly coordinates with local exclusive tools for automated execution.",
+      skillsCardNotice: "Supported in Gemini, DeepSeek & more: Web AI directly coordinates with local exclusive tools for automated execution.",
       skillsProtocolInjected: "Exclusive protocol injected & submitted to chat!",
       exclusiveMcpLabel: "Nexus Exclusive MCP Workspace / Service Path",
       exclusiveMcpPlaceholder: "e.g. ~/mcp-server",
@@ -1026,7 +1003,7 @@
       skillsCopied: "专属工具提示词已成功应用至对话框！",
       skillsLoading: "正在拉取 Nexus 专属能力清单...",
       injectSkillsProtocolBtn: "注入所选专属 MCP 协议并发送",
-      skillsCardNotice: "支持 Gemini / ChatGPT / DeepSeek 等：网页版 AI 可直接调用本地专属 MCP 工具库展开自动化协同。",
+      skillsCardNotice: "支持 Gemini / DeepSeek 等：网页版 AI 可直接调用本地专属 MCP 工具库展开自动化协同。",
       skillsProtocolInjected: "专属 MCP 协议指令已注入并触发发送！",
       exclusiveMcpLabel: "Nexus 专属 MCP 本地路径与服务地址",
       exclusiveMcpPlaceholder: "例如 ~/mcp-server 或 C:/mcp-server",
@@ -1120,7 +1097,7 @@
       truncatedImageStr: "[原始图像 Base64 数据超长，已智能截断防止上下文溢出]",
       truncatedElements: "... [已精简省略余下非核心元素以节省 Token]",
       truncatedResult: "... [执行返回结果过长，已智能截取首尾关键数据以节省 Token] ...",
-      imageAdviceNote: "\n\n【图像提示】：检测到工具输出了高分辨率截图。纯文本框无法直接消费海量 Base64 像素（会直接撑爆 Token 上下文）。若需深度视觉分析，推荐在原生支持多模态附件的 ChatGPT / Kimi 中使用附件上传。",
+      imageAdviceNote: "\n\n【图像提示】：检测到工具输出了高分辨率截图。纯文本框无法直接消费海量 Base64 像素（会直接撑爆 Token 上下文）。若需深度视觉分析，推荐在原生支持多模态附件的 Kimi 等平台中使用附件上传。",
       themeStatusAuto: "跟随页面",
       themeStatusDark: "强制暗黑",
       themeStatusLight: "强制明亮",
@@ -1220,7 +1197,7 @@
       skillsCopied: "スキルのプロンプトを入力欄に適用しました！",
       skillsLoading: "Nexus 専用ツール一覧を取得中...",
       injectSkillsProtocolBtn: "専用プロトコルを送信",
-      skillsCardNotice: "Gemini、ChatGPT、DeepSeek 等でサポート：Web AI はローカル専用ツールを直接読み込み連携します。",
+      skillsCardNotice: "Gemini、DeepSeek 等でサポート：Web AI はローカル専用ツールを直接読み込み連携します。",
       skillsProtocolInjected: "専用プロトコルを入力し、送信を実行しました！",
       exclusiveMcpLabel: "Nexus 専用 MCP ローカルパス・サービスアドレス",
       exclusiveMcpPlaceholder: "例: ~/mcp-server",
@@ -1414,7 +1391,7 @@
       skillsCopied: "Fähigkeitsanweisung in den Chat eingefügt!",
       skillsLoading: "Lade Nexus-Fähigkeiten...",
       injectSkillsProtocolBtn: "Skill-Protokoll senden",
-      skillsCardNotice: "Unterstützt in Gemini, ChatGPT & DeepSeek: Web-KI lädt installierte Skills direkt über nexus_skills für die Zusammenarbeit.",
+      skillsCardNotice: "Unterstützt in Gemini, DeepSeek u. a.: Web-KI lädt installierte Skills direkt über nexus_skills für die Zusammenarbeit.",
       skillsProtocolInjected: "Skill-Protokoll eingefügt und Übertragung ausgelöst!",
       exclusiveMcpLabel: "Nexus Exklusive MCP Lokaler Pfad / Dienstadresse",
       exclusiveMcpPlaceholder: "z.B. ~/mcp-server",
@@ -2487,7 +2464,7 @@
   }
 
   // 所有已适配平台统一享受：截断续写 / 会话上限续传 / 解析失败自愈（不再只限 DeepSeek 系）
-  const AGENT_PLATFORMS = new Set(["deepseek", "kimi", "duckai", "doubao", "qwen", "dola", "chatgpt", "gemini", "aistudio", "zai", "perplexity", "copilot", "dangbei"]);
+  const AGENT_PLATFORMS = new Set(["deepseek", "kimi", "duckai", "qwen", "gemini", "aistudio", "zai"]);
 
   // 通用输入框写入：contenteditable 走 execCommand / 粘贴事件(兼容 ProseMirror、Quill、Slate)，textarea 走原生 setter
   function setEditableValue(el, val) {
@@ -4864,7 +4841,7 @@ Upon receiving this instruction, reply ONLY with "WebAgent Mode Activated" to in
 当前启用的专属技能集合：
 ${skillsListStr}
 
-本插件支持在 Gemini、ChatGPT、DeepSeek 等网页版 AI 助手中直接挂载并运行本地技能（Skills）。请首先调用 \`nexus_skills\` 工具读取并获取本地可用的技能列表：
+本插件支持在 Gemini、DeepSeek 等网页版 AI 助手中直接挂载并运行本地技能（Skills）。请首先调用 \`nexus_skills\` 工具读取并获取本地可用的技能列表：
 \`\`\`nexus
 {
   "tool": "nexus_skills",
@@ -4883,7 +4860,7 @@ ${skillsListStr}
 現在有効なスキル一覧:
 ${skillsListStr}
 
-WebAgent は Gemini、ChatGPT、DeepSeek 等の Web AI において、ローカル Skills を直接マウントして実行することをサポートしています。まず \`nexus_skills\` ツールを呼び出して、利用可能なスキル一覧を取得してください：
+WebAgent は Gemini、DeepSeek 等の Web AI において、ローカル Skills を直接マウントして実行することをサポートしています。まず \`nexus_skills\` ツールを呼び出して、利用可能なスキル一覧を取得してください：
 \`\`\`nexus
 {
   "tool": "nexus_skills",
@@ -4902,7 +4879,7 @@ Lokaler Skill-Pfad: ${skillsPath}
 Aktivierte Skills:
 ${skillsListStr}
 
-WebAgent ermöglicht es Gemini, ChatGPT, DeepSeek usw., lokale Skills direkt zu laden und auszuführen. Bitte rufen Sie zuerst das Werkzeug \`nexus_skills\` auf, um die Liste aller installierten Skills abzurufen:
+WebAgent ermöglicht es Gemini, DeepSeek usw., lokale Skills direkt zu laden und auszuführen. Bitte rufen Sie zuerst das Werkzeug \`nexus_skills\` auf, um die Liste aller installierten Skills abzurufen:
 \`\`\`nexus
 {
   "tool": "nexus_skills",
@@ -4920,7 +4897,7 @@ Local Skills Directory: ${skillsPath}
 Active Skill Capabilities:
 ${skillsListStr}
 
-WebAgent allows web AI assistants such as Gemini, ChatGPT, and DeepSeek to directly mount and execute local skills. Please first call the \`nexus_skills\` tool to retrieve the inventory of available skills:
+WebAgent allows web AI assistants such as Gemini and DeepSeek to directly mount and execute local skills. Please first call the \`nexus_skills\` tool to retrieve the inventory of available skills:
 \`\`\`nexus
 {
   "tool": "nexus_skills",
