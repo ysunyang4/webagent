@@ -202,7 +202,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     webagent_review_safe_mode: true,
     webagent_silent_memory: true,
     webagent_workspace_dir: '',
-    webagent_bridge_url: 'http://127.0.0.1:18080'
+    webagent_bridge_url: 'http://127.0.0.1:8787'
   }, (items) => {
     applyLanguage(items.webagent_language || 'en-US');
     $('desensitizeToggle').checked = items.webagent_desensitization !== false;

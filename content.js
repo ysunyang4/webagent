@@ -874,7 +874,7 @@
       advSettingsTitle: "Advanced Settings (Server Address)",
       tokenLabel: "WebAgent Client Token",
       tokenPlaceholder: "Leave empty if local authentication is disabled",
-      urlLabel: "WebAgent Server URL (default http://127.0.0.1:18080)",
+      urlLabel: "WebAgent Server URL (default http://127.0.0.1:8787)",
       themeSetToast: "UI Theme set to:",
       themeNames: { auto: "Follow Page", light: "Light Mode", dark: "Dark Mode" },
       fillWorkspaceToast: "Please enter a valid workspace directory path!",
@@ -1068,7 +1068,7 @@
       advSettingsTitle: "高级配置 (服务端地址)",
       tokenLabel: "WebAgent 客户端令牌 (Token)",
       tokenPlaceholder: "在 WebAgent 客户端「访问令牌」生成后粘贴 (未启用认证可留空)",
-      urlLabel: "WebAgent 服务端地址 (默认 http://127.0.0.1:18080)",
+      urlLabel: "WebAgent 服务端地址 (默认 http://127.0.0.1:8787)",
       themeSetToast: "UI 主题已设为:",
       themeNames: { auto: "跟随页面", light: "明亮模式", dark: "暗黑模式" },
       fillWorkspaceToast: "请先填写项目工作目录！",
@@ -1262,7 +1262,7 @@
       advSettingsTitle: "高度な設定 (サーバーアドレス)",
       tokenLabel: "WebAgent クライアントトークン",
       tokenPlaceholder: "認証が無効な場合は空欄のままで構いません",
-      urlLabel: "WebAgent サーバーアドレス (デフォルト: http://127.0.0.1:18080)",
+      urlLabel: "WebAgent サーバーアドレス (デフォルト: http://127.0.0.1:8787)",
       themeSetToast: "UI テーマを設定しました:",
       themeNames: { auto: "ページ追従", light: "ライトモード", dark: "ダークモード" },
       fillWorkspaceToast: "作業ディレクトリを入力してください！",
@@ -1456,7 +1456,7 @@
       advSettingsTitle: "Erweiterte Einstellungen (Server-Adresse)",
       tokenLabel: "WebAgent Client-Token",
       tokenPlaceholder: "Leer lassen, falls Authentifizierung deaktiviert ist",
-      urlLabel: "WebAgent Server-Adresse (Standard http://127.0.0.1:18080)",
+      urlLabel: "WebAgent Server-Adresse (Standard http://127.0.0.1:8787)",
       themeSetToast: "Design eingestellt auf:",
       themeNames: { auto: "Seiten-Design", light: "Heller Modus", dark: "Dunkler Modus" },
       fillWorkspaceToast: "Bitte geben Sie ein gültiges Arbeitsverzeichnis ein!",
@@ -3671,7 +3671,7 @@
         },
       });
     };
-    tryUrl(CONFIG.nexusUrl || "http://127.0.0.1:18080", false);
+    tryUrl(CONFIG.nexusUrl || "http://127.0.0.1:8787", false);
   }
 
   let cachedNexusSkills = [];
