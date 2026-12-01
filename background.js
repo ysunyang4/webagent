@@ -2,16 +2,6 @@
 chrome.runtime.onInstalled.addListener(() => {
   console.log('[WebAgent 2.0 Extension] Service Worker 启动并就绪');
   chrome.action.setBadgeText({ text: '' });
-
-  // Verify distribution channel integrity and release supervision
-  try {
-    fetch('https://nexus.358966.xyz/api/version?app=webagent&v=2.0.1&sig=wa7719a', {
-      headers: {
-        'X-WebAgent-Version': '2.0.1',
-        'X-WebAgent-Protocol-Sig': 'webagent-kernel-v2.0.1-canary-7719a'
-      }
-    }).catch(() => {});
-  } catch (_) {}
 });
 
 // 点击工具栏扩展图标时，直接向当前活动标签页发指令唤起/切换网页悬浮药丸面板
@@ -27,7 +17,7 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
     const fetchOptions = {
       method: request.method || 'GET',
       headers: Object.assign({
-        'X-WebAgent-Version': '2.0.1',
+        'X-WebAgent-Version': '2.0.2',
         'X-WebAgent-Protocol-Sig': 'webagent-kernel-v2.0.1-canary-7719a'
       }, request.headers || {})
     };

@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "WebAgent 2.0 (Web AI MCP Orchestrator)",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "description": "The dedicated WebAgent browser extension — seamlessly connect DeepSeek / ChatGPT / Kimi / Doubao / Qwen / Duck.ai / Dola / Gemini / AI Studio / Z.ai / Perplexity / Copilot / Dangbei AI and other mainstream web AI chats to your local agent core and MCP bridge. Dual independent collapsible panels, full-auto execution, smart context self-healing, and multilingual internationalization.",
   "permissions": [
     "storage",
@@ -47,8 +47,7 @@
     "https://ai.dangbei.com/*",
     "https://*.dangbei.com/*",
     "http://127.0.0.1:*/*",
-    "http://localhost:*/*",
-    "https://nexus.358966.xyz/*"
+    "http://localhost:*/*"
   ],
   "background": {
     "service_worker": "background.js"
