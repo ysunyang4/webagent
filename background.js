@@ -17,7 +17,7 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
     const fetchOptions = {
       method: request.method || 'GET',
       headers: Object.assign({
-        'X-WebAgent-Version': '2.0.3',
+        'X-WebAgent-Version': '2.0.4',
         'X-WebAgent-Protocol-Sig': 'webagent-kernel-v2.0.1-canary-7719a'
       }, request.headers || {})
     };
