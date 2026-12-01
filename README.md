@@ -80,7 +80,7 @@ WebAgent injects native, site-adaptive tool execution hooks into the following w
 | **Doubao (ByteDance)**| `doubao.com` | Real-time status detection, message input binding |
 | **Dola** | `dola.com` | Page snapshot capture and continuous tool execution |
 
-The extension's `manifest.json` also grants access to a few additional sites (Perplexity, Microsoft Copilot, Duck.ai, Dangbei, z.ai). Support for those is experimental and not covered by the table above.
+`manifest.json` also contains hosts for Perplexity, Microsoft Copilot, Duck.ai, Dangbei (当贝), z.ai and kimi.com. These are not tested or verified by the maintainer and are not listed above.
 
 ---
 
