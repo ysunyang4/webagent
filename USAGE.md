@@ -96,7 +96,7 @@ Do not output truncated JSON, raw HTML/JS, comments, multiple calls, source elli
 | Symptom | What to check |
 | --- | --- |
 | No floating panel on Gemini | Confirm the full extension is loaded, the browser allows extension access to the site, and refresh the page after saving a draft on `gemini.google.com` |
-| Still reports script failure / old version after an update | Reload the extension first, then refresh the AI page; open the popup and check whether the page version is 1.3.2 |
+| Still reports script failure / old version after an update | Reload the extension first, then refresh the AI page; open the popup and check that the version shown on the page matches the extension version |
 | MCP not connected or HTTP 401 | Confirm Nexus is running and the port is correct; if authentication is enabled, check the matching Bridge Token — do not substitute the management token |
 | Project permissions not queried / wrong project ID | Confirm the project is registered in Nexus, enter the actual ID, save the configuration and test the handshake again |
 | AI keeps saying it cannot switch permissions | The AI cannot switch management permissions by design. Apply the permissions yourself in the extension popup, then have the AI query nexus_project_info again without citing the old chat state |

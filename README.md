@@ -80,6 +80,8 @@ WebAgent injects native, site-adaptive tool execution hooks into the following w
 | **Doubao (ByteDance)**| `doubao.com` | Real-time status detection, message input binding |
 | **Dola** | `dola.com` | Page snapshot capture and continuous tool execution |
 
+The extension's `manifest.json` also grants access to a few additional sites (Perplexity, Microsoft Copilot, Duck.ai, Dangbei, z.ai). Support for those is experimental and not covered by the table above.
+
 ---
 
 ## 5. Quick Installation (5 Minutes)
