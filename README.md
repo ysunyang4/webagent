@@ -112,7 +112,7 @@ git clone https://github.com/ysunyang4/webagent.git
 ## 6. Privacy & Security Architecture
 
 - **Strict Local Loopback**: All bridge traffic targets `127.0.0.1:8787` (localhost). WebAgent does not operate any server of its own. Tool outputs are placed into the web AI chat you use, so they are handled by that AI provider under its own policy.
-- **Recommended Least-Privilege Defaults**: Start with **`Read-Only` (default)** in Nexus Control Center when testing a new site or model, and enable `Read & Write` or manual review mode only for verified workspaces.
+- **Recommended Least-Privilege Defaults**: WebAgent connects to Nexus from this machine without a token, so Nexus token presets (Read-Only, Read & Write, Full Control) do not limit it; it can use every tool Nexus offers while Nexus runs. Limit it per project instead: authorize test workspaces with Access Mode `read-only` and command execution `disabled`, and enable `read-write` or execution only for verified workspaces. If you enter an `lb_` token in WebAgent's settings, Nexus 1.4.9 and later validate it and apply its scopes; an invalid token is refused with `401`.
 - **Automatic Data Desensitization**: In-flight regex filters mask API keys, private tokens, passwords, and absolute user paths before sending tool outputs back into the web chat. Pattern-based masking is best-effort and does not guarantee that every secret is removed — review outputs before sending them.
 - **Execution Rate-Limiting & Quota**: Built-in delay buffers (0.5s – 10s) and configurable loop limits (1 – 50 steps) prevent unintended runaway loops.
 
