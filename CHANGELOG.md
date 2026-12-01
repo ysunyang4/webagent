@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.0.2 — 2026-12-01 (Privacy)
+
+- **No remote requests**: removed the version check that called a remote server on install and whenever the popup opened. The extension now talks only to your local Nexus.
+- **Smaller permission set**: dropped the host permission for that remote server.
+- Works with Nexus v1.4.6, which rejects unauthenticated bridge requests from untrusted web pages; every site WebAgent supports is on its allowlist.
+
 ## 2.0.0 — 2026-11-21 (Major milestone)
 
 - **All-new 3D skeuomorphic branding & visual upgrade**:

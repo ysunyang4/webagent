@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/ysunyang4/webagent"><img src="https://img.shields.io/badge/Version-2.0.1-blue.svg?style=flat-square" alt="Version 2.0.1"></a>
+  <a href="https://github.com/ysunyang4/webagent"><img src="https://img.shields.io/badge/Version-2.0.2-blue.svg?style=flat-square" alt="Version 2.0.2"></a>
   <a href="https://developer.chrome.com/docs/extensions/mv3/"><img src="https://img.shields.io/badge/Manifest-V3-success.svg?style=flat-square" alt="Manifest V3"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPL--3.0-blue.svg?style=flat-square" alt="GPL-3.0 License"></a>
   <a href="https://blog.ycu.de5.net/"><img src="https://img.shields.io/badge/Blog-Official%20Tutorial-10B981.svg?style=flat-square" alt="Tutorial"></a>
