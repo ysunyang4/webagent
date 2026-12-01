@@ -1,0 +1,45 @@
+name: Release
+
+# Push a tag like v2.0.3 (or run manually with an existing tag) to build
+# WebAgent-<version>.zip and attach it to the GitHub Release for that tag.
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing tag to package, e.g. v2.0.2"
+        required: true
+
+permissions:
+  contents: write
+
+env:
+  RELEASE_TAG: ${{ github.event.inputs.tag || github.ref_name }}
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.RELEASE_TAG }}
+      - name: Build extension zip
+        run: |
+          set -euo pipefail
+          V=$(jq -r .version manifest.json)
+          [ "v$V" = "$RELEASE_TAG" ] || { echo "Tag $RELEASE_TAG does not match manifest $V"; exit 1; }
+          if grep -rn "358966" manifest.json background.js popup.js; then echo "remote host found"; exit 1; fi
+          FILES="CHANGELOG.md LICENSE README.md USAGE.md background.js content.js manifest.json popup.css popup.html popup.js assets icons/icon16.png icons/icon48.png icons/icon128.png"
+          zip -r -X "WebAgent-$V.zip" $FILES
+          sha256sum "WebAgent-$V.zip" > "WebAgent-$V.zip.sha256"
+          echo "ZIP=WebAgent-$V.zip" >> "$GITHUB_ENV"
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ env.RELEASE_TAG }}
+          files: |
+            ${{ env.ZIP }}
+            ${{ env.ZIP }}.sha256
+          fail_on_unmatched_files: true
