@@ -15,7 +15,7 @@
 - The version sent to Nexus now comes from `manifest.json`.
 - The memory badge text is translated (English, Chinese, Japanese, German).
 - Docs: USAGE.md rewritten to match the current panel; README token sentence removed (WebAgent sends no token); README badge and QQ link fixed. The release workflow now checks `content.js` too, against a host allowlist.
-- **Checked:** `node --check` on `background.js` and `content.js`, and `manifest.json` parses. This release was not tested in a browser.
+- **Checked:** `node --check` on `background.js` and `content.js`, and `manifest.json` parses. Tried by hand on DeepSeek: the Run / Reject card appears for a `command_run` call and the command runs after **Run**. Other sites, the Windows / macOS / Linux URL openers and adb were not tested.
 
 ## 2.0.6 — 2026-12-02 (Fixes)
 
