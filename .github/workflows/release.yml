@@ -31,8 +31,13 @@ jobs:
           set -euo pipefail
           V=$(jq -r .version manifest.json)
           [ "v$V" = "$RELEASE_TAG" ] || { echo "Tag $RELEASE_TAG does not match manifest $V"; exit 1; }
-          if grep -rn "358966" manifest.json background.js popup.js; then echo "remote host found"; exit 1; fi
-          FILES="CHANGELOG.md LICENSE README.md USAGE.md background.js content.js manifest.json popup.css popup.html popup.js assets icons/icon16.png icons/icon48.png icons/icon128.png"
+          # Every http(s) host named in the shipped code must be on this allowlist:
+          # local Nexus, the supported chat sites (content-script matches and new-chat
+          # navigation), and the project's own links. A new host fails the build.
+          ALLOWED='^https?://(127\.0\.0\.1|localhost|github\.com|t\.me|blog\.ycu\.de5\.net|chat\.deepseek\.com|gemini\.google\.com|aistudio\.google\.com|(www\.)?kimi\.ai|kimi\.com|kimi\.moonshot\.cn|duck\.ai|duckduckgo\.com|chat\.qwen\.ai|tongyi\.aliyun\.com|chat\.z\.ai|zchat\.z\.ai|chatgpt\.com|www\.doubao\.com|www\.dola\.com|www\.perplexity\.ai|ai\.dangbei\.com)(:[0-9]+)?$'
+          BAD=$(grep -ohE 'https?://[A-Za-z0-9.-]+(:[0-9]+)?' manifest.json background.js content.js | sort -u | grep -vE "$ALLOWED" || true)
+          if [ -n "$BAD" ]; then echo "Host not on allowlist:"; echo "$BAD"; exit 1; fi
+          FILES="CHANGELOG.md LICENSE README.md USAGE.md background.js content.js manifest.json assets icons/icon16.png icons/icon48.png icons/icon128.png"
           zip -r -X "WebAgent-$V.zip" $FILES
           sha256sum "WebAgent-$V.zip" > "WebAgent-$V.zip.sha256"
           echo "ZIP=WebAgent-$V.zip" >> "$GITHUB_ENV"

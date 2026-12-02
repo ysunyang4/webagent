@@ -1,12 +1,10 @@
 {
   "manifest_version": 3,
   "name": "WebAgent 2.0 (Web AI MCP Orchestrator)",
-  "version": "2.0.6",
+  "version": "2.0.7",
   "description": "The dedicated WebAgent browser extension — connect DeepSeek / Gemini / Google AI Studio / Kimi / Qwen / Z.ai / Duck.ai web chats to your local Nexus MCP bridge. ChatGPT connects to Nexus directly through its MCP tunnel and does not use this extension.",
   "permissions": [
-    "storage",
-    "activeTab",
-    "clipboardWrite"
+    "storage"
   ],
   "host_permissions": [
     "https://chat.deepseek.com/*",
@@ -20,8 +18,6 @@
     "https://*.kimi.com/*",
     "https://duck.ai/*",
     "https://*.duck.ai/*",
-    "https://duckduckgo.com/*",
-    "https://*.duckduckgo.com/*",
     "https://chat.qwen.ai/*",
     "https://*.qwen.ai/*",
     "https://tongyi.aliyun.com/*",
@@ -78,17 +74,6 @@
         "content.js"
       ],
       "run_at": "document_idle"
-    }
-  ],
-  "web_accessible_resources": [
-    {
-      "resources": [
-        "icons/*",
-        "assets/*"
-      ],
-      "matches": [
-        "<all_urls>"
-      ]
     }
   ]
 }
