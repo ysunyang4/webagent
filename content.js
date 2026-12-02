@@ -7,8 +7,8 @@
 // ==UserScript==
 // @name         WebAgent 2.0 (Web AI MCP Bridge)
 // @namespace    https://github.com/ysunyang4/WebAgent
-// @version      1.3.4
-// @description  WebAgent 2.0 专用油猴脚本，无缝将 DeepSeek / Gemini / Google AI Studio / Kimi / 通义千问 (Qwen) / Z.ai / Duck.ai 网页端连接至本地 WebAgent (127.0.0.1:18080 / :8787)。原生支持标准 MCP 工具调用、全盘文件读写、终端命令行执行、Android 自动化及多大模型自愈调度。
+// @version      2.0.6
+// @description  WebAgent 2.0 专用油猴脚本，将 DeepSeek / Gemini / Google AI Studio / Kimi / 通义千问 (Qwen) / Z.ai / Duck.ai 网页端连接至本地 Nexus (127.0.0.1:8787)，支持标准 MCP 工具调用与多轮自动协同。
 // @author       WebAgent Core
 // @match        https://chat.deepseek.com/*
 // @match        https://*.deepseek.com/*
@@ -767,7 +767,7 @@ const __webagentMain = function () {
       statusNotReady: "Not Ready",
       pillTitle: "Drag to move; Click to toggle WebAgent Panel",
       serverReady: "Nexus MCP Bridge Ready",
-      serverNotConnected: "WebAgent (18080/8787) Disconnected",
+      serverNotConnected: "Nexus (8787) not connected",
       serverStartHint: "Please launch Nexus / WebAgent",
       connectingServer: "Connecting to local WebAgent MCP Gateway...",
       settingsCenter: "Settings Center",
@@ -828,7 +828,7 @@ const __webagentMain = function () {
       retryRateLimitLabel: "Auto Cooldown & Retry on Rate Limits",
       toolsCardTitle: "Available MCP Tools",
       toolsLoading: "Fetching local WebAgent tools...",
-      toolsEmpty: "No tools detected. 332 core atomic MCP capabilities standing by.",
+      toolsEmpty: "No tools detected. 330 core atomic MCP capabilities standing by.",
       toolsClickedToast: "Tool template copied to input!",
       customPromptTitle: "Custom Capture Prompt & Rules",
       customPromptLabel: "Capture Rules (Optional)",
@@ -961,7 +961,7 @@ const __webagentMain = function () {
       statusNotReady: "未就绪",
       pillTitle: "长按拖动位置；点击展开 WebAgent 控制面板",
       serverReady: "Nexus MCP 服务就绪",
-      serverNotConnected: "WebAgent (18080/8787) 未连接",
+      serverNotConnected: "Nexus (8787) 未连接",
       serverStartHint: "请启动 WebAgent / Nexus",
       connectingServer: "正在连接本地 WebAgent 2.0 MCP 网关...",
       settingsCenter: "设置中心",
@@ -1022,7 +1022,7 @@ const __webagentMain = function () {
       retryRateLimitLabel: "遭遇网页接口限流时自动冷却并恢复",
       toolsCardTitle: "已就绪 MCP 工具",
       toolsLoading: "正在拉取本地 WebAgent 工具清单...",
-      toolsEmpty: "暂未发现顶层 MCP 工具，底层 332 个原子能力已随时待命",
+      toolsEmpty: "暂未发现顶层 MCP 工具，底层 330 个原子能力已随时待命",
       toolsClickedToast: "已填入工具调用模版！",
       customPromptTitle: "自定义提示词与入库规则 (折叠)",
       customPromptLabel: "长文入库补充规则 (可选)",
@@ -1155,7 +1155,7 @@ const __webagentMain = function () {
       statusNotReady: "未接続",
       pillTitle: "ドラッグして移動 / クリックでパネルを展開",
       serverReady: "Nexus MCP サービス準備完了",
-      serverNotConnected: "WebAgent (18080/8787) 未接続",
+      serverNotConnected: "Nexus (8787) 未接続",
       serverStartHint: "WebAgent / Nexus を起動してください",
       connectingServer: "ローカル WebAgent MCP ゲートウェイに接続中...",
       settingsCenter: "設定センター",
@@ -1216,7 +1216,7 @@ const __webagentMain = function () {
       retryRateLimitLabel: "レート制限検知時の自動クールダウンと再試行",
       toolsCardTitle: "利用可能な MCP ツール",
       toolsLoading: "ローカル WebAgent ツール一覧を取得中...",
-      toolsEmpty: "トップレベルツール未登録。基盤となる 332 個のアトミック機能が待機中です",
+      toolsEmpty: "トップレベルツール未登録。基盤となる 330 個のアトミック機能が待機中です",
       toolsClickedToast: "ツール呼び出しテンプレートを入力欄に反映しました！",
       customPromptTitle: "カスタムプロンプトと登録ルール (折りたたみ)",
       customPromptLabel: "長文登録補足ルール (任意)",
@@ -1349,7 +1349,7 @@ const __webagentMain = function () {
       statusNotReady: "Nicht bereit",
       pillTitle: "Ziehen zum Bewegen; Klicken zum Öffnen des WebAgent-Panels",
       serverReady: "Nexus MCP Dienst bereit",
-      serverNotConnected: "WebAgent (18080/8787) nicht verbunden",
+      serverNotConnected: "Nexus (8787) nicht verbunden",
       serverStartHint: "Bitte starten Sie Nexus / WebAgent",
       connectingServer: "Verbindung zum lokalen WebAgent MCP-Gateway wird hergestellt...",
       settingsCenter: "Einstellungszentrum",
@@ -1378,7 +1378,7 @@ const __webagentMain = function () {
       skillsCopied: "Fähigkeitsanweisung in den Chat eingefügt!",
       skillsLoading: "Lade Nexus-Fähigkeiten...",
       injectSkillsProtocolBtn: "Skill-Protokoll senden",
-      skillsCardNotice: "Unterstützt in Gemini, DeepSeek u. a.: Web-KI lädt installierte Skills direkt über nexus_skills für die Zusammenarbeit.",
+      skillsCardNotice: "Unterstützt in Gemini, DeepSeek u. a.: Web-KI lädt installierte Skills direkt über localbridge_skill_list / localbridge_skill_match / localbridge_skill_get für die Zusammenarbeit.",
       skillsProtocolInjected: "Skill-Protokoll eingefügt und Übertragung ausgelöst!",
       exclusiveMcpLabel: "Nexus Exklusive MCP Lokaler Pfad / Dienstadresse",
       exclusiveMcpPlaceholder: "z.B. ~/mcp-server",
@@ -1410,7 +1410,7 @@ const __webagentMain = function () {
       retryRateLimitLabel: "Automatische Abkühlung und Wiederholung bei Ratenbegrenzung",
       toolsCardTitle: "Verfügbare MCP-Werkzeuge",
       toolsLoading: "Lade lokale WebAgent-Werkzeuge...",
-      toolsEmpty: "Keine Top-Level-Werkzeuge registriert. 332 atomare MCP-Fähigkeiten stehen bereit.",
+      toolsEmpty: "Keine Top-Level-Werkzeuge registriert. 330 atomare MCP-Fähigkeiten stehen bereit.",
       toolsClickedToast: "Werkzeugvorlage in Eingabefeld eingefügt!",
       customPromptTitle: "Benutzerdefinierte Regeln & Prompts (Einklappbar)",
       customPromptLabel: "Zusätzliche Erfassungsregeln (Optional)",
@@ -4766,10 +4766,10 @@ Upon receiving this instruction, reply ONLY with "WebAgent Mode Activated" to in
       if (!["nexus-memory", "system-exec", "file-tools", "browser-agent"].includes(tName)) {
         toolDescriptions.push(
           isZh
-            ? `- ${tName}: 本地 Skill / 自定义工具 (技能库路径: ${skillsPath})。通过 nexus_skills 读取加载规范并协同。`
+            ? `- ${tName}: 本地 Skill / 自定义工具 (技能库路径: ${skillsPath})。通过 localbridge_skill_list / localbridge_skill_match / localbridge_skill_get 读取加载规范并协同。`
             : (isJa
-                ? `- ${tName}: ローカル Skill / カスタムツール (パス: ${skillsPath})。nexus_skills を呼び出して実行します。`
-                : `- ${tName}: Local Skill / Custom capability (Skills Path: ${skillsPath}). Invoke via nexus_skills to execute.`)
+                ? `- ${tName}: ローカル Skill / カスタムツール (パス: ${skillsPath})。localbridge_skill_list / localbridge_skill_match / localbridge_skill_get を呼び出して実行します。`
+                : `- ${tName}: Local Skill / Custom capability (Skills Path: ${skillsPath}). Invoke via localbridge_skill_list / localbridge_skill_match / localbridge_skill_get to load and execute.`)
         );
       }
     });
@@ -4828,16 +4828,16 @@ Upon receiving this instruction, reply ONLY with "WebAgent Mode Activated" to in
 当前启用的专属技能集合：
 ${skillsListStr}
 
-本插件支持在 Gemini、DeepSeek 等网页版 AI 助手中直接挂载并运行本地技能（Skills）。请首先调用 \`nexus_skills\` 工具读取并获取本地可用的技能列表：
+本插件支持在 Gemini、DeepSeek 等网页版 AI 助手中直接挂载并运行本地技能（Skills）。请首先调用 \`localbridge_skill_list\` 工具读取并获取本地可用的技能列表：
 \`\`\`nexus
 {
-  "tool": "nexus_skills",
-  "action": "list"
+  "tool": "localbridge_skill_list",
+  "args": {}
 }
 \`\`\`
 协作指引：
-1. 请先列出本地可用 Skill 库并核对其专业领域；
-2. 随后根据当前任务意图，自主选择最契合的 Skill，通过 \`nexus_skills\`（action 为 "load" 或 "read_file"）加载对应技能的操作规程与专业知识；
+1. 请先通过 \`localbridge_skill_list\` 列出本地可用 Skill 库（或用 \`localbridge_skill_match\` 按 \`query\` 匹配最相关技能）；
+2. 随后根据当前任务意图，自主选择最契合的 Skill，通过 \`localbridge_skill_get\`（传入 \`skillId\`）加载对应技能的操作规程与专业知识；
 3. 严格遵循加载的技能规范推进工作！`;
     }
     if (lang === "ja-JP") {
@@ -4847,16 +4847,16 @@ ${skillsListStr}
 現在有効なスキル一覧:
 ${skillsListStr}
 
-WebAgent は Gemini、DeepSeek 等の Web AI において、ローカル Skills を直接マウントして実行することをサポートしています。まず \`nexus_skills\` ツールを呼び出して、利用可能なスキル一覧を取得してください：
+WebAgent は Gemini、DeepSeek 等の Web AI において、ローカル Skills を直接マウントして実行することをサポートしています。まず \`localbridge_skill_list\` ツールを呼び出して、利用可能なスキル一覧を取得してください：
 \`\`\`nexus
 {
-  "tool": "nexus_skills",
-  "action": "list"
+  "tool": "localbridge_skill_list",
+  "args": {}
 }
 \`\`\`
 連携ガイドライン：
-1. スキル一覧を取得後、タスクに最も適したスキルを自律的に特定します。
-2. \`nexus_skills\`（action: "load" または "read_file"）でそのスキルの手順や専門知識を読み込みます。
+1. \`localbridge_skill_list\` でスキル一覧を取得（または \`localbridge_skill_match\` に \`query\` を渡して一致するスキルを検索）し、タスクに最も適したスキルを自律的に特定します。
+2. \`localbridge_skill_get\`（\`skillId\` を指定）でそのスキルの手順や専門知識を読み込みます。
 3. ロードしたスキルの規約に厳密に従って作業を遂行してください！`;
     }
     if (lang === "de-DE") {
@@ -4866,16 +4866,16 @@ Lokaler Skill-Pfad: ${skillsPath}
 Aktivierte Skills:
 ${skillsListStr}
 
-WebAgent ermöglicht es Gemini, DeepSeek usw., lokale Skills direkt zu laden und auszuführen. Bitte rufen Sie zuerst das Werkzeug \`nexus_skills\` auf, um die Liste aller installierten Skills abzurufen:
+WebAgent ermöglicht es Gemini, DeepSeek usw., lokale Skills direkt zu laden und auszuführen. Bitte rufen Sie zuerst das Werkzeug \`localbridge_skill_list\` auf, um die Liste aller installierten Skills abzurufen:
 \`\`\`nexus
 {
-  "tool": "nexus_skills",
-  "action": "list"
+  "tool": "localbridge_skill_list",
+  "args": {}
 }
 \`\`\`
 Kollaborationsrichtlinien:
-1. Rufen Sie die Liste der verfügbaren Skills ab und analysieren Sie deren Fachgebiete.
-2. Wählen Sie eigenständig den am besten geeigneten Skill aus und laden Sie dessen Anweisungen über \`nexus_skills\` (action: "load" oder "read_file").
+1. Rufen Sie die Liste der verfügbaren Skills mit \`localbridge_skill_list\` ab (oder suchen Sie gezielt mit \`localbridge_skill_match\` und \`query\`) und analysieren Sie deren Fachgebiete.
+2. Wählen Sie eigenständig den am besten geeigneten Skill aus und laden Sie dessen Anweisungen über \`localbridge_skill_get\` (mit \`skillId\`).
 3. Befolgen Sie strikt die Regeln des geladenen Skills zur Aufgabenerfüllung!`;
     }
     return `[Nexus Skill Collaboration Protocol]
@@ -4884,16 +4884,16 @@ Local Skills Directory: ${skillsPath}
 Active Skill Capabilities:
 ${skillsListStr}
 
-WebAgent allows web AI assistants such as Gemini and DeepSeek to directly mount and execute local skills. Please first call the \`nexus_skills\` tool to retrieve the inventory of available skills:
+WebAgent allows web AI assistants such as Gemini and DeepSeek to directly mount and execute local skills. Please first call the \`localbridge_skill_list\` tool to retrieve the inventory of available skills:
 \`\`\`nexus
 {
-  "tool": "nexus_skills",
-  "action": "list"
+  "tool": "localbridge_skill_list",
+  "args": {}
 }
 \`\`\`
 Collaboration Guidelines:
-1. Inspect the installed skills inventory and their domain capabilities.
-2. Based on the current user intent, autonomously select the most appropriate skill and invoke \`nexus_skills\` (action: "load" or "read_file") to load its workflow instructions.
+1. Inspect the installed skills inventory via \`localbridge_skill_list\` (or find matching skills via \`localbridge_skill_match\` with \`query\`).
+2. Based on the current user intent, autonomously select the most appropriate skill and invoke \`localbridge_skill_get\` (with \`skillId\`) to load its workflow instructions.
 3. Strictly execute the task in compliance with the loaded skill's standards!`;
   }
 
