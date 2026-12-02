@@ -1,5 +1,33 @@
 # Changelog
 
+## 2.0.7 — 2026-12-02 (Security)
+
+- **Local-only network access restored.** The background worker again fetches only `http://127.0.0.1` / `http://localhost` on ports `8787` (Nexus MCP gateway) and `18080` (Nexus Core). It checks that the message came from this extension, allows only GET and POST, and sends no cookies (`credentials: 'omit'`). The content script applies the same allowlist before any request, including its fallback paths, and the Server URL setting rejects other addresses.
+- **Auto-execute is off by default.** Tool calls now show a **Run / Reject** card with the tool name, the MCP tool WebAgent will actually call (for example `nexus_run_script` for file, command and memory aliases), and the arguments. Nothing runs until you click **Run**. On upgrade, 2.0.7 switches auto-execute off once; turn it back on in the Settings Center if you want it.
+- **`open_url` / `browser_open` no longer go through a shell.** The URL is parsed with `new URL()`, only `http` and `https` are accepted, and the system browser is started with an argument list and no shell (`rundll32 url.dll,FileProtocolHandler` on Windows, `open` on macOS, `xdg-open` on Linux). Other platforms get a clear error.
+- **adb tap / swipe / text / key** run through `execFileSync('adb', [...])` without a local shell. Coordinates are coerced to integers, key codes must be letters, digits or `_`, and text is quoted for the device shell.
+- **HTML injection fixes.** MCP tool names and descriptions, skill names and descriptions, memory keys and toast messages are now escaped or set as text. `setSafeHTML` now parses HTML in an inert document and removes scripts, frames, event-handler attributes and `javascript:` URLs before inserting it.
+- **Skills panel** now loads skills through the MCP tools `localbridge_skill_list` and `localbridge_skill_get` (via `nexus_execute_action` on `/mcp`). The bridge has no REST `/skills` route, so the panel was always empty before. Load errors are now shown instead of an empty list.
+- **Hidden memory writes are off by default.** The "Hide memory_set blocks in the chat" switch is now in the Settings Center and starts off. Docs now say that `memory_*` / `session_*` aliases run as a `nexus_run_script` Node script (needs script execution allowed in Nexus and Node 22.5+).
+- **Removed** the unreachable popup (`popup.html`, `popup.js`, `popup.css`); the toolbar icon toggles the in-page panel as before. Settings messages from other extension pages now accept both `action` and `type` and both short and `webagent_*` keys.
+- **Removed dead code**: the `knowledge_*` route to port 21888, the `nexus_skills` parser, the unused token handler, the `@connect *` userscript line and the `X-WebAgent-Protocol-Sig` header.
+- **Smaller permission set**: dropped `activeTab`, `clipboardWrite`, the `duckduckgo.com/*` host permissions (the content script still matches the DuckDuckGo AI Chat pages) and `web_accessible_resources`.
+- The version sent to Nexus now comes from `manifest.json`.
+- The memory badge text is translated (English, Chinese, Japanese, German).
+- Docs: USAGE.md rewritten to match the current panel; README token sentence removed (WebAgent sends no token); README badge and QQ link fixed. The release workflow now checks `content.js` too, against a host allowlist.
+- **Checked:** `node --check` on `background.js` and `content.js`, and `manifest.json` parses. This release was not tested in a browser.
+
+## 2.0.6 — 2026-12-02 (Fixes)
+
+A small fix release that brings WebAgent in line with Nexus v1.5.1 and v1.5.2.
+
+- **Skills use the current tools.** The skills instructions WebAgent gives the AI told it to call `nexus_skills`, which Nexus does not provide. They now use `localbridge_skill_list`, `localbridge_skill_match` (with `query`) and `localbridge_skill_get` (with `skillId`), in all four languages.
+- **Clearer connection status.** When Nexus is not reachable, the panel now says "Nexus (8787) not connected" instead of "WebAgent (18080/8787) Disconnected".
+- **Tool count updated** from 332 to 330, matching the Nexus registry since 1.5.1.
+- The userscript header description now describes connecting to local Nexus at `127.0.0.1:8787`.
+- Supported sites are unchanged: DeepSeek, Google Gemini, Google AI Studio, Kimi, Qwen, Z.ai and Duck.ai.
+- **Update**: 2.0.6 fetches any URL from the background worker and has auto-execute on by default. Use 2.0.7.
+
 ## 2.0.5 — 2026-12-01 (Security)
 
 - **Settings no longer copied into the page.** Versions up to 2.0.4 copied the extension's saved settings (chrome.storage.local) into the AI site's own localStorage under `__gm_*` keys, and wrote new settings there too. The site's scripts could read them, including local paths such as the workspace and skills folders and the saved task handover state. Settings now stay in chrome.storage.local and in memory inside the extension.

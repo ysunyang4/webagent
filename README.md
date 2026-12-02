@@ -10,12 +10,12 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/ysunyang4/webagent"><img src="https://img.shields.io/badge/Version-2.0.3-blue.svg?style=flat-square" alt="Version 2.0.3"></a>
+  <a href="https://github.com/ysunyang4/webagent"><img src="https://img.shields.io/badge/Version-2.0.7-blue.svg?style=flat-square" alt="Version 2.0.7"></a>
   <a href="https://developer.chrome.com/docs/extensions/mv3/"><img src="https://img.shields.io/badge/Manifest-V3-success.svg?style=flat-square" alt="Manifest V3"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPL--3.0-blue.svg?style=flat-square" alt="GPL-3.0 License"></a>
   <a href="https://blog.ycu.de5.net/"><img src="https://img.shields.io/badge/Blog-Official%20Tutorial-10B981.svg?style=flat-square" alt="Tutorial"></a>
   <a href="https://t.me/ysun_webai"><img src="https://img.shields.io/badge/Telegram-@ysun__webai-0088cc.svg?style=flat-square" alt="Telegram"></a>
-  <a href="https://github.com/ysunyang4/webagent"><img src="https://img.shields.io/badge/QQ%20Group-1131916140-1296DB.svg?style=flat-square" alt="QQ Group"></a>
+  <a href="#3-official-tutorial--community-links"><img src="https://img.shields.io/badge/QQ%20Group-1131916140-1296DB.svg?style=flat-square" alt="QQ Group"></a>
 </p>
 
 ---
@@ -43,9 +43,11 @@ Version 2.0 updates the extension architecture for cleaner UI controls and more 
   - Organized settings across 5 collapsible cards:
     1. *Card 0: Official Guide & Blog Tutorial* (author link and tutorial entry).
     2. *Card 1: Interface Language & Local Paths* (4-language switch, default workspace, exclusive MCP, skills path).
-    3. *Card 2: Execution & Rate-Limiting Policies* (privacy masking, auto-execute, manual review mode, delay and step-quota sliders).
-    4. *Card 3: Extensions & Advanced Options* (registered MCP tools, custom system prompts, token and port `8787`).
+    3. *Card 2: Execution & Rate-Limiting Policies* (privacy masking, auto-execute (off by default), review safe mode, hiding memory blocks, delay and step-quota sliders).
+    4. *Card 3: Extensions & Advanced Options* (registered MCP tools, custom capture prompt, Nexus endpoint on port `8787`).
     5. *Card 4: Developer & Community Links* (GitHub repo, Telegram channel, QQ group, feedback email).
+- **Run / Reject Confirmation**:
+  - Auto-execute is off by default. Each tool call the AI writes shows a card with the tool name, the MCP tool WebAgent will actually call, and the arguments; nothing runs until you click **Run**.
 - **Multilingual UI (`en-US`, `zh-CN`, `ja-JP`, `de-DE`)**:
   - Native translations for English, Simplified Chinese, Japanese, and German with dynamic UI and prompt-template switching.
 - **Cross-Session Handover & State Preservation**:
@@ -105,16 +107,21 @@ git clone https://github.com/ysunyang4/webagent.git
 2. Navigate to any supported AI website (e.g. [DeepSeek](https://chat.deepseek.com/) or [Gemini](https://gemini.google.com/)).
 3. The **WebAgent floating control pill** will appear automatically at the top of the chat page.
 4. Click the gear icon to open the **Settings Center**, confirm the Nexus endpoint is `http://127.0.0.1:8787` (internal Core Server uses `18080`), and set your default workspace directory following the [Official Blog Guide](https://blog.ycu.de5.net/).
-5. Click **Inject Protocol** to connect the web AI chat to your local Nexus workspace.
+5. Click **Developer Mode** in the panel to put the WebAgent protocol prompt into the chat input, then send it.
+6. When the AI writes a tool call, a **Run / Reject** card appears. Turn on auto-execute in the Settings Center only if you want tool calls to run without a click.
+
+Clicking the WebAgent toolbar icon shows or hides the panel on the current tab. There is no separate popup; all settings are in the in-page Settings Center.
 
 ---
 
 ## 6. Privacy & Security Architecture
 
-- **Strict Local Loopback**: All bridge traffic targets `127.0.0.1:8787` (localhost). WebAgent does not operate any server of its own. Tool outputs are placed into the web AI chat you use, so they are handled by that AI provider under its own policy.
-- **Recommended Least-Privilege Defaults**: WebAgent connects to Nexus from this machine without a token, so Nexus token presets (Read-Only, Read & Write, Full Control) do not limit it; it can use every tool Nexus offers while Nexus runs. Limit it per project instead: authorize test workspaces with Access Mode `read-only` and command execution `disabled`, and enable `read-write` or execution only for verified workspaces. If you enter an `lb_` token in WebAgent's settings, Nexus 1.4.9 and later validate it and apply its scopes; an invalid token is refused with `401`.
+- **Strict Local Loopback**: The extension only sends requests to `http://127.0.0.1` / `http://localhost` on port `8787` (Nexus MCP gateway) or `18080` (Nexus Core, health check fallback). Any other address, method other than GET/POST, or URL with credentials is refused in both the background worker and the content script. WebAgent does not operate any server of its own. Tool outputs are placed into the web AI chat you use, so they are handled by that AI provider under its own policy.
+- **Recommended Least-Privilege Defaults**: WebAgent connects to Nexus from this machine without a token, so Nexus token presets (Read-Only, Read & Write, Full Control) do not limit it; it can use every tool Nexus offers while Nexus runs. Limit it per project instead: authorize test workspaces with Access Mode `read-only` and command execution `disabled`, and enable `read-write` or execution only for verified workspaces. WebAgent has no token field and does not send a token.
 - **Automatic Data Desensitization**: In-flight regex filters mask API keys, private tokens, passwords, and absolute user paths before sending tool outputs back into the web chat. Pattern-based masking is best-effort and does not guarantee that every secret is removed — review outputs before sending them.
-- **Execution Rate-Limiting & Quota**: Built-in delay buffers (0.5s – 10s) and configurable loop limits (1 – 50 steps) prevent unintended runaway loops.
+- **Manual Approval by Default**: Auto-execute is off by default (2.0.7 also switches it off once on existing installs). With it off, every tool call needs a click on **Run**. If you turn it on, any text the AI reads (web pages, files, tool output) can lead to tool calls that run without a click.
+- **Local Memory Aliases Are Code Execution**: `memory_*` / `session_*` tool calls are not Nexus tools. WebAgent runs them as a `nexus_run_script` Node script that reads and writes `~/.nexus/nexus-memory.db`, so they need script execution allowed in Nexus and Node 22.5 or later. The confirm card shows this route.
+- **Execution Rate-Limiting & Quota**: A delay buffer before results are sent back (1s – 6s slider) and a consecutive-step limit (1 – 50 steps, default 4) help stop runaway loops.
 
 ---
 
