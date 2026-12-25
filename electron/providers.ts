@@ -4,6 +4,17 @@ import type { ProviderConfig } from '../src/types';
 // No rate-limit rules, no relay/handoff logic.
 export const DEFAULT_PROVIDERS: ProviderConfig[] = [
   {
+    // Internal common layer: a local page (data URL) that injects into
+    // the selected provider's account views; see electron/commonLayer.ts.
+    id: 'common',
+    name: '公共层',
+    shortName: '公共层',
+    url: 'about:blank',
+    builtin: true,
+    inputSelectors: ['textarea'],
+    sendSelectors: ['button#send']
+  },
+  {
     id: 'gpt',
     name: 'ChatGPT',
     shortName: 'GPT',
