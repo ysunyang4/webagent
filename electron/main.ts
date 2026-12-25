@@ -1,6 +1,7 @@
-import { app, BrowserWindow, Menu, Notification, WebContentsView, clipboard, ipcMain, nativeTheme, net, session, shell, type WebContents } from 'electron';
+import { app, BrowserWindow, Menu, Notification, WebContentsView, clipboard, dialog, ipcMain, nativeTheme, net, session, shell, type WebContents } from 'electron';
 import fs from 'node:fs';
 import http from 'node:http';
+import os from 'node:os';
 import path from 'node:path';
 import { ADDABLE_PROVIDERS, DEFAULT_PROVIDERS, makeCustomProvider } from './providers';
 import { startBridgeServer } from './bridgeServer';
@@ -8,6 +9,8 @@ import { injectWebAgent, isWebAgentTarget } from './webagent';
 import { callNexusTool, nexusHealth, nexusListMemories, nexusUpsertMemory } from './nexusClient';
 import { injectPromptFor } from './promptText';
 import { NativeChromeHost } from './chromeHost';
+import { COMMON_HTML, createCommonLayer } from './commonLayer';
+import { createCdpExecution } from './cdpExecution';
 import type {
   AccountSlot,
   BridgeStatus,
@@ -163,6 +166,8 @@ function isInjectionProvider(accountId: string): boolean {
   return isWebAgentTarget(account.providerId, url);
 }
 function wantRealChrome(accountId: string): boolean {
+  const acct = state.accounts.find((a) => a.id === accountId);
+  if (acct && acct.providerId === 'common') return false; // local page, built-in only
   const o = chromeModeOverride.get(accountId);
   if (o !== undefined) return o;
   if (!state.settings.defaultRealBrowser) return false;
@@ -408,6 +413,9 @@ function loadState(): PersistedState {
     for (const p of DEFAULT_PROVIDERS) {
       if (!providers.some((x) => x.id === p.id)) providers.push(p);
     }
+    // Older state may persist a stale common-layer URL; the common page
+    // is always the local data URL (see getOrCreateView).
+    for (const p of providers) if (p.id === 'common') p.url = 'about:blank';
     const accounts = Array.isArray(parsed.accounts) ? parsed.accounts : def.accounts;
     for (const p of DEFAULT_PROVIDERS) {
       if (!accounts.some((a) => a.providerId === p.id)) {
@@ -926,7 +934,14 @@ async function cloneSlotStorage(src: AccountSlot, dst: AccountSlot): Promise<voi
 
 function getOrCreateView(account: AccountSlot): WebContentsView {
   const existing = viewPool.get(account.id);
-  if (existing) return existing;
+  if (existing) {
+    // A reused common view still showing a stale URL must reload the
+    // local page; an already-local one keeps its conversation.
+    if (account.providerId === 'common' && !existing.webContents.getURL().startsWith('data:text/html')) {
+      void existing.webContents.loadURL('data:text/html;charset=utf-8,' + encodeURIComponent(COMMON_HTML));
+    }
+    return existing;
+  }
   const provider = providerById(account.providerId);
   const view = new WebContentsView({
     webPreferences: {
@@ -997,7 +1012,15 @@ function getOrCreateView(account: AccountSlot): WebContentsView {
     handleCrash(account, view, mt('加载失败({0} {1})', desc || code, url || ''), url || undefined);
   });
   attachShortcutInterception(wc);
-  if (provider) void view.webContents.loadURL(provider.url);
+  // Background account views must not be timer-throttled: common-layer
+  // agents and CDP backfill run while another slot is in front.
+  try { wc.setBackgroundThrottling(false); } catch { /* older Electron */ }
+  if (account.providerId === 'common') {
+    void view.webContents.loadURL('data:text/html;charset=utf-8,' + encodeURIComponent(COMMON_HTML));
+  } else {
+    cdpExecution.attach(account, view);
+    if (provider) void view.webContents.loadURL(provider.url);
+  }
   return view;
 }
 
@@ -1355,6 +1378,18 @@ function createWindow(): void {
 }
 
 function registerIpc(): void {
+  ipcMain.handle('common:chat', async (e, payload: { providerId?: string; messages?: unknown }) =>
+    commonLayer.chat(String(payload?.providerId || 'gpt'), payload?.messages || [], e.sender));
+  ipcMain.handle('common:export', async (_e, payload: { name?: string; text?: string }) => {
+    const name = String(payload?.name || 'common-chat.txt').replace(/[\\/:*?"<>|]/g, '_');
+    const res = await dialog.showSaveDialog({
+      defaultPath: path.join(app.getPath('downloads'), name),
+      filters: [{ name: 'Text', extensions: ['txt'] }]
+    });
+    if (res.canceled || !res.filePath) return { ok: false, canceled: true };
+    fs.writeFileSync(res.filePath, '\ufeff' + String(payload?.text || ''), 'utf8');
+    return { ok: true, path: res.filePath };
+  });
   ipcMain.handle('lite:getState', () => snapshot());
   ipcMain.handle('webview:setBounds', (_e, b: WebViewBounds) => {
     bounds = {
@@ -1572,8 +1607,12 @@ function registerIpc(): void {
       else if ((wc as any).canGoForward?.()) (wc as any).goForward();
     } else if (action === 'reload') wc.reload();
     else if (action === 'home') {
-      const provider = providerById(account.providerId);
-      if (provider) void wc.loadURL(provider.url);
+      if (account.providerId === 'common') {
+        void wc.loadURL('data:text/html;charset=utf-8,' + encodeURIComponent(COMMON_HTML));
+      } else {
+        const provider = providerById(account.providerId);
+        if (provider) void wc.loadURL(provider.url);
+      }
     }
   });
   ipcMain.on('shortcut:recording', (_e, v: boolean) => { shortcutRecording = Boolean(v); });
@@ -1770,6 +1809,7 @@ if (!gotLock) {
     backfillCustomProviderIcons();
     registerIpc();
     createWindow();
+    setTimeout(() => commonLayer.prewarm(), 2000);
     const _active = activeAccount();
     if (_active) activateAccount(_active.id);
     nativeTheme.on('updated', () => {
