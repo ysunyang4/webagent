@@ -9,5 +9,12 @@ contextBridge.exposeInMainWorld('__nexusWorkbenchBridge', {
   reportExec: (state: string, tool: string, argsSummary?: string, resultSummary?: string) =>
     ipcRenderer.send('webagent:reportExec', { state, tool, argsSummary, resultSummary }),
   confirmExec: (tool: string, argsSummary: string, reason?: string) =>
-    ipcRenderer.invoke('webagent:confirmExec', { tool, argsSummary, reason })
+    ipcRenderer.invoke('webagent:confirmExec', { tool, argsSummary, reason }),
+  // Common layer page bridge (electron/commonLayer.ts).
+  commonChat: (providerId: string, messages: unknown) =>
+    ipcRenderer.invoke('common:chat', { providerId, messages }),
+  commonExport: (name: string, text: string) =>
+    ipcRenderer.invoke('common:export', { name, text }),
+  onCommonPartial: (cb: (p: unknown) => void) =>
+    ipcRenderer.on('common:partial', (_e, p) => cb(p))
 });
