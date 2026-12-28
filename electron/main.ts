@@ -1,6 +1,7 @@
 import { app, BrowserWindow, Menu, Notification, WebContentsView, clipboard, dialog, ipcMain, nativeTheme, net, session, shell, type WebContents } from 'electron';
 import fs from 'node:fs';
 import http from 'node:http';
+import os from 'node:os';
 import path from 'node:path';
 import { ADDABLE_PROVIDERS, DEFAULT_PROVIDERS, makeCustomProvider } from './providers';
 import { startBridgeServer } from './bridgeServer';
@@ -9,6 +10,7 @@ import { callNexusTool, nexusHealth, nexusListMemories, nexusUpsertMemory } from
 import { injectPromptFor } from './promptText';
 import { NativeChromeHost } from './chromeHost';
 import { COMMON_HTML, createCommonLayer } from './commonLayer';
+import { createCdpExecution } from './cdpExecution';
 import type {
   AccountSlot,
   BridgeStatus,
@@ -256,6 +258,17 @@ const pendingConfirmInfo = new Map<string, { accountId: string | null; tool: str
 const commonLayer = createCommonLayer({
   accounts: () => state.accounts,
   getOrCreateView: (account) => getOrCreateView(account)
+});
+
+// CDP execution instance (deps are callbacks so state /
+// views resolve at call time, after loadState()).
+const cdpExecution = createCdpExecution({
+  callNexusTool,
+  log: (stage, providerId, accountId, ms, extra) =>
+    console.log(new Date().toISOString() + ' [cdp] ' + stage + ' ' + providerId + ' ' + accountId + ' ' + Math.round(ms) + 'ms ' + (extra || '')),
+  tmpDir: os.tmpdir(),
+  getExecSettings: () => ({ autoExecute: state.settings.autoExecute, confirmDangerous: state.settings.confirmDangerous }),
+  confirmExec: (accountId, tool, argsSummary, reason) => requestExecConfirm(accountId, tool, argsSummary, reason)
 });
 const slotExec = new Map<string, ExecStatus>();
 const crashedSlots = new Set<string>();
@@ -1018,8 +1031,9 @@ function getOrCreateView(account: AccountSlot): WebContentsView {
   });
   attachShortcutInterception(wc);
   // Background account views must not be timer-throttled: common-layer
-  // agents run while another slot is in front.
+  // agents and CDP backfill run while another slot is in front.
   try { wc.setBackgroundThrottling(false); } catch { /* older Electron */ }
+  cdpExecution.attach(account, view); // skips the common account itself
   if (account.providerId === 'common') {
     void view.webContents.loadURL('data:text/html;charset=utf-8,' + encodeURIComponent(COMMON_HTML));
   } else if (provider) {
@@ -1390,6 +1404,34 @@ function isCommonLayerSender(wc: WebContents): boolean {
   if (!accountId) return false;
   const account = state.accounts.find((a) => a.id === accountId);
   return !!account && account.providerId === 'common' && wc.getURL().startsWith('data:text/html');
+}
+
+// Shared execution-confirmation card (right panel). Used by the WebAgent
+// IPC path and by CDP auto-execution so both honour the same
+// autoExecute / confirmDangerous settings. reason 'manual' (autoExecute
+// off) always asks; 'dangerous' asks only when confirmDangerous is on.
+async function requestExecConfirm(accountId: string | null, tool: string, argsSummary: string, reason?: string): Promise<boolean> {
+  if (reason !== 'manual' && !state.settings.confirmDangerous) return true;
+  const id = `confirm_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+  pendingConfirmInfo.set(id, { accountId, tool });
+  upsertExecCard({ id, accountId, tool, argsSummary: argsSummary.slice(0, 400), state: 'confirm', resultSummary: '' });
+  setSlotExec(accountId, 'confirm', tool, { notify: false });
+  notifyIfUnfocused(mt('Nexbr 危险操作待确认'), mt('危险操作待确认：{0}', tool), accountId);
+  if (!mainWindow || mainWindow.isDestroyed()) return false;
+  mainWindow.webContents.send('lite:execConfirmRequest', { id, tool, argsSummary: argsSummary.slice(0, 300) });
+  return new Promise<boolean>((resolve) => {
+    const timer = setTimeout(() => {
+      pendingConfirms.delete(id);
+      pendingConfirmInfo.delete(id);
+      upsertExecCard({ id, state: 'failed', resultSummary: mt('确认超时已拒绝') });
+      setSlotExec(accountId, 'failed', tool);
+      resolve(false);
+    }, 120_000);
+    pendingConfirms.set(id, (approved) => {
+      clearTimeout(timer);
+      resolve(approved);
+    });
+  });
 }
 
 function registerIpc(): void {
@@ -1765,32 +1807,8 @@ function registerIpc(): void {
     setSlotExec(accountId, s, tool);
   });
   ipcMain.handle('webagent:confirmExec', async (e, payload: { tool?: string; argsSummary?: string; reason?: string }) => {
-    if (payload?.reason !== 'manual' && !state.settings.confirmDangerous) return true;
     const accountId = accountIdForWebContents(e.sender) || state.activeAccountId;
-    const id = `confirm_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
-    pendingConfirmInfo.set(id, { accountId, tool: String(payload?.tool || '') });
-    upsertExecCard({ id, accountId, tool: String(payload?.tool || ''), argsSummary: String(payload?.argsSummary || '').slice(0, 400), state: 'confirm', resultSummary: '' });
-    setSlotExec(accountId, 'confirm', String(payload?.tool || ''), { notify: false });
-    notifyIfUnfocused(mt('Nexbr 危险操作待确认'), mt('危险操作待确认：{0}', payload?.tool || ''), accountId);
-    if (!mainWindow || mainWindow.isDestroyed()) return false;
-    mainWindow.webContents.send('lite:execConfirmRequest', {
-      id,
-      tool: String(payload?.tool || ''),
-      argsSummary: String(payload?.argsSummary || '').slice(0, 300)
-    });
-    return new Promise<boolean>((resolve) => {
-      const timer = setTimeout(() => {
-        pendingConfirms.delete(id);
-        pendingConfirmInfo.delete(id);
-        upsertExecCard({ id, state: 'failed', resultSummary: mt('确认超时已拒绝') });
-        setSlotExec(accountId, 'failed', String(payload?.tool || ''));
-        resolve(false);
-      }, 120_000);
-      pendingConfirms.set(id, (approved) => {
-        clearTimeout(timer);
-        resolve(approved);
-      });
-    });
+    return requestExecConfirm(accountId, String(payload?.tool || ''), String(payload?.argsSummary || ''), payload?.reason);
   });
   ipcMain.handle('webagent:clearExecCards', () => {
     execCards = execCards.filter((c) => c.state === 'confirm' || c.state === 'running');
